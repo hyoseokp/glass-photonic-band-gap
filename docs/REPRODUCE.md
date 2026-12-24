@@ -6,10 +6,11 @@ Run the commands from the root of the repository unless a folder is given. The n
 
 | result | command | records |
 |---|---|---|
-| Fig. 1 | `python figures/fig1.py` | `data/figures/bands_*.npz`, `data/figures/cell_silica.png` |
+| Fig. 1 | `python figures/fig1.py` | `data/figures/bands_silica_1.444.npz`, `data/figures/cell_silica.png` |
 | Fig. 2 | `python figures/fig2.py` | `data/figures/bragg_directions.npz`, `data/figures/figure2.json` |
 | Fig. S1 | `python figures/figs1.py` | `data/figures/fourier_components.npz` |
-| Fig. 3 | `python figures/fig3.py` | `data/slabs/index_1.52.json`, `data/slabs/silica_1.444.json` |
+| Fig. S2 | `python figures/figs2.py` | `data/figures/bands_index_1.52.npz`, `data/figures/cell_index_1.52.png`, `data/slabs/index_1.52.json` |
+| Fig. 3 | `python figures/fig3.py` | `data/slabs/silica_1.444.json`, `data/figures/beam_silica.npz` |
 | Fig. 4 | `python figures/fig4.py` | `data/figures/bound_curve.txt`, `exact_structures.txt`, `contrast.json` |
 | Table S3, gaps | `python tables.py gaps` | `data/edges/` |
 | Table S5, levels in the time domain | `python tables.py time` | `data/time_domain/` |
@@ -25,7 +26,7 @@ These data are made by
 
 - `python figures/bragg_directions.py` (directions of the Bragg planes in Fig. 2(a)),
 - `python bound/bound_curve.py` and `python bound/exact_structures.py` (writes the two text files of Fig. 4),
-- `python figures/render_cell.py crystals/silica_1.444.json OUT.png` (picture of the cell, before the change of color in `fig1.py`).
+- `python figures/render_cell.py crystals/silica_1.444.json OUT.png 2800` (picture of the cell; the stored one was drawn with one ray per pixel, `SS=1`, before the change of color in `fig1.py`).
 
 Tables S1, S2, S4, S9 and S10 have no script here.
 
@@ -69,7 +70,7 @@ ME=96 MEM=1.6e10 python toler.py $S/silica_1.444.jsonl 2.3 out/rough.jsonl rough
 ME=96 MEM=1.6e10 python toler.py $S/silica_1.444.jsonl 2.3 out/voxel.jsonl voxel:001:2 1,2,3,4
 ```
 
-Bands and density of states of Fig. 1:
+Bands and density of states of Figs. 1 and S2:
 
 ```bash
 MEM=1.6e10 python figs.py $S/silica_1.444.jsonl fX out/fig.npz 2.3
@@ -88,6 +89,10 @@ mkdir -p out_slab
 cp ../data/slabs/edges_grid_silica_1.444.json out_slab/edges_grid.json     # band edges on the grid of the slabs
 for L in 0 10 20 30; do python slab.py ../data/slabs/setup_silica_1.444.json out_slab/s_40_10_L$L.npz 40 10,10 $L 3000 0; done
 python slabfit.py ../data/slabs/setup_silica_1.444.json out_slab
+
+# light beam on a slab of 16 cells, Fig. 3(b) and (c); writes the fields at 12 frequencies.
+# data/figures/beam_silica.npz holds the intensity at two of them, shifted sideways so that the beam meets the slab in the middle
+python beam.py ../data/slabs/setup_silica_1.444.json out/beam.npz 40 14 16 1200 35 3.5 14
 
 # dipole in a cube of 9 cells of the crystal of index 1.52, and in air
 python emit.py ../data/slabs/setup_index_1.52.json out/e_0.npz 32 0 400 1

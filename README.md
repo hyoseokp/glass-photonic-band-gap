@@ -1,4 +1,4 @@
-# Complete three-dimensional photonic band gaps at the refractive index of glass
+# Complete photonic band gap in silica glass
 
 Crystals, code and data for the article of this title by Hyoseok Park, Department of Physics, Chungnam National University, Daejeon, Republic of Korea (manuscript, December 2026, not yet published).
 
@@ -10,9 +10,13 @@ All results are numerical. No crystal has been made, and absorption is neglected
 
 One cubic cell of the silica crystal. *a* is the period, &lambda; the vacuum wavelength at midgap.
 
-![Levels near the gap and density of states for silica and for index 1.52](docs/images/band_gaps.png)
+![Levels near the gap and density of states for silica](docs/images/band_gaps.png)
 
-Levels near the gap along lines in the Brillouin zone, and the density of states (DOS) divided by that of a homogeneous medium with equally many states below the gap, for silica (left) and for a crystal of index 1.52 (right). The complete gap is shaded. The levels shown, calculated with plane waves, are about 0.5% too high in frequency.
+Levels near the gap along lines in the Brillouin zone, and the density of states (DOS) divided by that of a homogeneous medium with equally many states below the gap, for silica. The complete gap is shaded. The levels shown, calculated with plane waves, are about 0.5% too high in frequency.
+
+![Light beam on a slab of the silica crystal below the gap and at the gap](docs/images/beam.png)
+
+Intensity of a light beam that falls from the upper left on a slab of 16 cells of the silica crystal (between the dashed lines), at a frequency 1.6% below the gap (top) and at the gap (bottom), calculated with TorchFDTD. On the grid of this calculation the complete gap has almost closed. The picture shows how the light decays for one direction of incidence and is no test of a complete gap.
 
 ## The crystals
 
@@ -82,15 +86,15 @@ python figures/fig1.py
 | [`crystals/`](crystals) | the crystals, and in `search_format/` the same crystals in the variables of the programs in `bands/` |
 | [`crystal.py`](crystal.py), [`gap.py`](gap.py), [`tables.py`](tables.py) | reading a crystal, quick check of the gap, tables |
 | [`data/`](data) | extrema of the bands on three grids, covering of the zone, levels in the time domain, transmission of slabs, tolerances, data of the figures |
-| [`figures/`](figures) | scripts of Figs. 1 to 4 and S1, which write PNG and PDF files here |
+| [`figures/`](figures) | scripts of Figs. 1 to 4, S1 and S2, which write PNG and PDF files here |
 | [`independent/`](independent) | a separate plane-wave program used to check the gaps |
 | [`bands/`](bands) | search for crystals, band programs, covering of the zone, tolerances |
-| [`time_domain/`](time_domain) | levels, slabs and emission of a dipole with TorchFDTD |
+| [`time_domain/`](time_domain) | levels, slabs, a light beam on a slab and emission of a dipole with TorchFDTD |
 | [`bound/`](bound) | curves of the upper bound on the width, exactly solvable scalar structures |
 
 The programs in `bands/` and `time_domain/` are the research programs in the form in which they were used. They are compact and only briefly commented.
 
-The archive on Zenodo (DOI 10.5281/zenodo.25601299) contains the same files and in addition the recorded signals and fluxes of the time-domain calculations. For questions, please open an issue.
+The archive on Zenodo (DOI 10.5281/zenodo.25601298, which leads to the latest version) contains the same files and in addition the recorded signals and fluxes of the time-domain calculations. For questions, please open an issue.
 
 ## Citation
 
@@ -99,21 +103,21 @@ If you use the crystals, the code or the data, please cite the article and the a
 ```bibtex
 @unpublished{park2026glass,
   author = {Park, Hyoseok},
-  title  = {Complete three-dimensional photonic band gaps at the refractive index of glass},
+  title  = {Complete photonic band gap in silica glass},
   note   = {Manuscript},
   year   = {2026}
 }
 
 @misc{park2026glassarchive,
   author    = {Park, Hyoseok},
-  title     = {Complete three-dimensional photonic band gaps at the refractive index of glass: crystals, code and data},
+  title     = {Complete photonic band gap in silica glass: crystals, code and data},
   publisher = {Zenodo},
-  version   = {1.0.0},
+  version   = {1.1.0},
   year      = {2026},
-  doi       = {10.5281/zenodo.25601299}
+  doi       = {10.5281/zenodo.25601298}
 }
 ```
 
 ## Licenses
 
-The code is under the [MIT License](LICENSE), the crystals and the data are under [CC BY 4.0](LICENSE-DATA.md). The two pictures in `docs/images/` are parts of Fig. 1 of the article and are covered by neither license.
+The code is under the [MIT License](LICENSE), the crystals and the data are under [CC BY 4.0](LICENSE-DATA.md). The pictures in `docs/images/` are parts of Figs. 1 and 3 of the article and are covered by neither license.

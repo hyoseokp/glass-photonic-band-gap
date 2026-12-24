@@ -1,19 +1,19 @@
 cff-version: 1.2.0
 message: If you use these crystals, this code or these data, please cite the article and this archive.
 type: software
-title: "Complete three-dimensional photonic band gaps at the refractive index of glass: crystals, code and data"
+title: "Complete photonic band gap in silica glass: crystals, code and data"
 authors:
   - family-names: Park
     given-names: Hyoseok
     affiliation: Department of Physics, Chungnam National University
-version: 1.0.0
+version: 1.1.0
 date-released: 2026-12-24
-doi: 10.5281/zenodo.25601299
+doi: 10.5281/zenodo.25601298
 repository-code: https://github.com/hyoseokp/glass-photonic-band-gap
 license: MIT
 references:
   - type: unpublished
-    title: "Complete three-dimensional photonic band gaps at the refractive index of glass"
+    title: "Complete photonic band gap in silica glass"
     authors:
       - family-names: Park
         given-names: Hyoseok

@@ -7,17 +7,19 @@ B,O,G,INK,MUT='#1f4fe0','#e3171f','#191919','#191919','#8a8a8a';V=json.load(open
 fig=plt.figure(figsize=(7.,2.12));ax=[fig.add_axes(b) for b in ((.012,.165,.196,.647),(.212,.165,.196,.647),(.482,.2,.208,.7),(.777,.2,.208,.7))];Z=np.load(D+'bragg_directions.npz')
 v=np.array([.62,-.44,.40]);v/=np.linalg.norm(v);r=np.cross([0,0,1.],v);r/=np.linalg.norm(r);u=np.cross(v,r);w=np.linspace(0,2*np.pi,241)
 for a,n,c,s in ((ax[0],'fcc12',B,'12 bands'),(ax[1],'f1444',O,'208 bands')):
-    p=Z[n];g=p[:,:3]/np.linalg.norm(p[:,:3],axis=1)[:,None];x,y,z=g@r,g@u,g@v;a.fill(np.cos(w),np.sin(w),color='#f4f4f4',lw=0,zorder=0);a.plot(np.cos(w),np.sin(w),color=MUT,lw=.7,zorder=1)
-    for i,f,k in ((z<0,.18,2),(z>=0,.9,3)):a.scatter(x[i],y[i],s=620*p[i,3],color=c,alpha=f,lw=0,zorder=k)
+    p=Z[n];g=p[:,:3]/np.linalg.norm(p[:,:3],axis=1)[:,None];g=np.c_[g@r,g@u,g@v];R=np.sqrt(620*p[:,3])/2/46.6;a.fill(np.cos(w),np.sin(w),color='#f4f4f4',lw=0,zorder=0);a.plot(np.cos(w),np.sin(w),color=MUT,lw=.7,zorder=4)
+    for d,o in sorted(zip(g,R),key=lambda t:t[0][2]):    # round caps on the surface of the sphere, seen under their angle; pale on the far side
+        e1=np.cross(d,[0,0,1.] if abs(d[2])<.9 else [1.,0,0]);e1/=np.linalg.norm(e1);e2=np.cross(d,e1);q=np.cos(o)*d+np.sin(o)*(np.cos(w)[:,None]*e1+np.sin(w)[:,None]*e2);f=1 if d[2]>=0 else -1;k=q[:,2]*f<0;q[k,:2]/=np.linalg.norm(q[k,:2],axis=1)[:,None]    # parts behind the rim are put on the rim
+        a.fill(q[:,0],q[:,1],color=c,alpha=.9 if f>0 else .18,lw=0,zorder=3 if f>0 else 2)
     a.set(xlim=(-1.06,1.06),ylim=(-1.06,1.06),aspect='equal');a.axis('off');a.text(0,1.13,s,ha='center',va='bottom',color=INK,clip_on=False)
 a=ax[2];L=V['closing_index']
 for lat,c,m in (('fcc',B,'o'),('bcc',O,'s'),('sc',G,'D')):r=np.array([(o['bands'],o['index']) for o in L if o['lattice']==lat]);a.plot(*r.T,**{**K,'marker':m,'ms':4.5 if m!='D' else 4.},color=c,label=lat)
-t=[[2,1.9]]+[v[1:] for v in V['published_lowest']];a.plot(*np.array(t).T,**{**K,'marker':'^'},color=MUT,label='published');a.axhline(1.444,color=MUT,lw=.8,ls='--',zorder=1);a.text(1.9,1.434,'silica',ha='left',va='top',color=INK,fontsize=7.5)
-a.set(xscale='log',xlim=(1.5,500),ylim=(1.35,2.05),xlabel='Number of bands below the gap',ylabel='Index where the gap closes');a.set_xticks([2,10,100],['2','10','100']);a.set_yticks([1.4,1.6,1.8,2.]);a.legend(frameon=False,fontsize=7,loc='lower left',bbox_to_anchor=(-.02,.17),handletextpad=.1,labelspacing=.25,borderpad=.2)
-a=ax[3];W={136:[(1.52,.8355),(1.6,1.499),(1.7,2.212),(2.,4.797),(2.2,6.6),(2.5,8.8)],208:[(1.4,.0485),(1.4142,.0905),(1.444,.310)]};W2=sorted(map(tuple,V['two_bands_energy_width']));W[2]=[(i,200*(np.sqrt(1+g/200)-np.sqrt(1-g/200))/(np.sqrt(1+g/200)+np.sqrt(1-g/200))) for i,g in W2 if i<2.6]
+t=[v[1:] for v in V['published_lowest']];a.plot(*np.array(t).T,**{**K,'marker':'^'},color=MUT,label='Itin, arXiv');a.plot(2,1.9,**{**K,'marker':'v'},color=MUT,label='Chen et al.');a.axhline(1.444,color=MUT,lw=.8,ls='--',zorder=1);a.text(1.9,1.434,'silica',ha='left',va='top',color=INK,fontsize=7.5)
+a.set(xscale='log',xlim=(1.5,500),ylim=(1.35,2.05),xlabel='Number of bands below the gap',ylabel='Index where the gap closes');a.set_xticks([2,10,100],['2','10','100']);a.set_yticks([1.4,1.6,1.8,2.]);a.legend(frameon=False,fontsize=7,loc='lower left',bbox_to_anchor=(-.02,.155),handletextpad=.1,labelspacing=.15,borderpad=.2)
+a=ax[3];W={136:[(1.6,1.499),(1.7,2.212),(2.,4.797),(2.2,6.6),(2.5,8.8)],208:[(1.4,.0485),(1.4142,.0905),(1.444,.310)]};W2=sorted(map(tuple,V['two_bands_energy_width']));W[2]=[(i,200*(np.sqrt(1+g/200)-np.sqrt(1-g/200))/(np.sqrt(1+g/200)+np.sqrt(1-g/200))) for i,g in W2 if i<2.6]
 for n,c,m in ((2,B,'o'),(136,O,'s'),(208,O,'s')):r=np.array(W[n]);a.plot(*r.T,'-',color=c,lw=1.1,zorder=2);a.plot(*r.T,**{**K,'marker':m},color=c)
 a.plot(*np.array(V['published']).T,**{**K,'marker':'^'},color=MUT)
-for x,y,s,h in ((2.03,15.,'2 bands','right'),(2.13,2.75,'136 bands','left'),(1.475,.105,'208 bands','left'),(1.66,.6,'published','left')):a.text(x,y,s,ha=h,va='center',color=INK,fontsize=7.5)
+for x,y,s,h in ((2.03,15.,'2 bands','right'),(2.13,2.75,'136 bands','left'),(1.475,.105,'208 bands','left'),(1.66,.6,'Itin, arXiv','left')):a.text(x,y,s,ha=h,va='center',color=INK,fontsize=7.5)
 a.set(yscale='log',xlim=(1.34,2.6),ylim=(.03,30),xlabel='Refractive index',ylabel='Gap width (% of frequency)');a.set_yticks([.1,1,10],['0.1','1','10']);a.set_xticks([1.4,1.8,2.2,2.6])
 for x,s in ((.004,'a'),(.418,'b'),(.714,'c')):fig.text(x,.955,f'({s})',ha='left',va='center',color=INK)
 fig.savefig(OUT+'fig2.png',dpi=400);fig.savefig(OUT+'fig2.pdf');b=ax[2].get_position();print('panel ratio %.2f'%(b.width*7/(b.height*2.12)),'2 bands',np.round(W[2],3).tolist())
