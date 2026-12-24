@@ -7,5 +7,5 @@ the literature: A. Itin, arXiv:2611.32789. The gray point with two bands in `fig
 
 The code is under the MIT License, see `LICENSE`.
 
-The figures of the article and of its Supplemental Material, which the scripts in `figures/` write, are covered by neither license.
+The figures of the article and of its Supplemental Material, which the scripts in `figures/` write, and the pictures in `docs/images/` are covered by neither license.
 Copyright (c) 2026 Hyoseok Park. Please ask before you reuse them.

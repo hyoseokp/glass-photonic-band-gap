@@ -6,6 +6,14 @@ In a complete photonic band gap light cannot propagate in any direction, whateve
 
 All results are numerical. No crystal has been made, and absorption is neglected in the calculations of bands and slabs.
 
+<p align="center"><img src="docs/images/silica_cell.png" width="380" alt="One cubic cell of the silica crystal"></p>
+
+One cubic cell of the silica crystal. *a* is the period, &lambda; the vacuum wavelength at midgap.
+
+![Levels near the gap and density of states for silica and for index 1.52](docs/images/band_gaps.png)
+
+Levels near the gap along lines in the Brillouin zone, and the density of states (DOS) divided by that of a homogeneous medium with equally many states below the gap, for silica (left) and for a crystal of index 1.52 (right). The complete gap is shaded. The levels shown, calculated with plane waves, are about 0.5% too high in frequency.
+
 ## The crystals
 
 | file in [`crystals/`](crystals) | index | bands below the gap | gap in frequency | period *a*/&lambda; |
@@ -108,4 +116,4 @@ If you use the crystals, the code or the data, please cite the article and the a
 
 ## Licenses
 
-The code is under the [MIT License](LICENSE), the crystals and the data are under [CC BY 4.0](LICENSE-DATA.md). The figures of the article are not included.
+The code is under the [MIT License](LICENSE), the crystals and the data are under [CC BY 4.0](LICENSE-DATA.md). The two pictures in `docs/images/` are parts of Fig. 1 of the article and are covered by neither license.
