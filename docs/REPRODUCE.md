@@ -87,12 +87,12 @@ python gapfit.py $T/setup.json $T/ref.json out/N*.jsonl     # see the note below
 # slabs of 10, 20 and 30 cells and the reference without a slab
 mkdir -p out_slab
 cp ../data/slabs/edges_grid_silica_1.444.json out_slab/edges_grid.json     # band edges on the grid of the slabs
-for L in 0 10 20 30; do python slab.py ../data/slabs/setup_silica_1.444.json out_slab/s_40_10_L$L.npz 40 10,10 $L 3000 0; done
+for N in 48 56 64; do for L in 0 10 20 30; do python slab.py ../data/slabs/setup_silica_1.444.json out_slab/s_${N}_5_L$L.npz $N 5,5 $L 3000 0; done; done
 python slabfit.py ../data/slabs/setup_silica_1.444.json out_slab
 
-# light beam on a slab of 16 cells, Fig. 3(b) and (c); writes the fields at 12 frequencies.
+# light beam on a slab of 16 cells, Fig. 3(b) and (c); writes the fields at 16 frequencies.
 # data/figures/beam_silica.npz holds the intensity at two of them, shifted sideways so that the beam meets the slab in the middle
-python beam.py ../data/slabs/setup_silica_1.444.json out/beam.npz 40 14 16 1200 35 3.5 14
+python beam.py ../data/slabs/setup_silica_1.444.json out/beam.npz 64 14 16 3000 35 3.5 14
 
 # dipole in a cube of 9 cells of the crystal of index 1.52, and in air
 python emit.py ../data/slabs/setup_index_1.52.json out/e_0.npz 32 0 400 1

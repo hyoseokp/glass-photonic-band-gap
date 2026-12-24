@@ -1,14 +1,14 @@
-"""Figure 3: (a) largest transmission over all lateral Bloch vectors, (b),(c) section through a slab of 16 cells lit by a beam, below and at the centre of the shaded interval of (a)"""
+"""Figure 3: (a) largest transmission over all lateral Bloch vectors, (b),(c) section through a slab of 16 cells lit by a beam, below and at the centre of the complete gap"""
 import os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';D=ROOT+'data/figures/';OUT=ROOT+'figures/'
 import json,numpy as np,matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap as C
 plt.rcParams.update({'font.size':8,'font.family':'Arial','axes.linewidth':.6,'xtick.direction':'in','ytick.direction':'in','xtick.top':True,'ytick.right':True,'xtick.major.width':.6,'ytick.major.width':.6,'xtick.minor.width':.4,'ytick.minor.width':.4,'pdf.fonttype':42,'mathtext.fontset':'custom','mathtext.rm':'Arial','mathtext.it':'Arial:italic'})
 S=ROOT+'data/slabs/';SH={10:'#9db4f7',20:'#1f4fe0',30:'#0a1f66'};O='#e3171f';INK='#191919'
-r=json.load(open(S+'silica_1.444.json'))[0];mid=sum(r['gap'])/2;x=np.array(r['f'])/mid
+r=next(v for v in json.load(open(S+'silica_1.444.json')) if v['N']==64);mid=sum(r['gap'])/2;x=np.array(r['f'])/mid
 fig=plt.figure(figsize=(7.0,2.4));p=fig.add_axes([.066,.165,.385,.755]);p.axvspan(*[g/mid for g in r['gap']],color=O,alpha=.18,lw=0,zorder=0)
 for L,T in zip(r['L'],r['largest']):p.plot(x,T,color=SH[L],lw=1.4,label=f'{L} cells')
-p.set(yscale='log',xlabel='Relative frequency',ylabel='Largest transmission',xlim=(.988,1.011),ylim=(1e-6,1));p.set_xticks([.99,.995,1,1.005,1.01],['0.990','0.995','1.000','1.005','1.010']);p.set_yticks([1e-6,1e-4,1e-2,1]);p.yaxis.set_minor_locator(matplotlib.ticker.LogLocator(numticks=12));p.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+p.set(yscale='log',xlabel='Relative frequency',ylabel='Largest transmission',xlim=(.988,1.011),ylim=(1e-7,1));p.set_xticks([.99,.995,1,1.005,1.01],['0.990','0.995','1.000','1.005','1.010']);p.set_yticks([1e-6,1e-4,1e-2,1]);p.yaxis.set_minor_locator(matplotlib.ticker.LogLocator(numticks=12));p.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
 p.legend(loc='lower right',frameon=False,labelcolor=INK,handlelength=1.5,labelspacing=.3);p.set_title('Silica, index 1.444',fontsize=8,pad=4);fig.text(.066,.962,'(a)',va='center',color=INK)
 d=np.load(D+'beam_silica.npz');i=json.loads(str(d['info']));Z,X=d['depth'],d['x'];th=(i['z1']-i['z0'])/i['lam'];fr=d['frequency'];J=d['intensity'].astype(float)
 cm=C.from_list('k',[(0,'#05060f'),(.3,'#1a2f8f'),(.55,'#1f4fe0'),(.78,'#e3171f'),(.93,'#ff9a8a'),(1,'#ffffff')])

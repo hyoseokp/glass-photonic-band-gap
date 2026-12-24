@@ -18,7 +18,7 @@ Levels near the gap along lines in the Brillouin zone, and the density of states
 
 ![Light beam on a slab of the silica crystal below the gap and at the gap](docs/images/beam.png)
 
-Intensity of a light beam that falls from the upper left on a slab of 16 cells of the silica crystal (between the dashed lines), at a frequency 1.6% below the gap (top) and at the gap (bottom), calculated with TorchFDTD. On the grid of this calculation the complete gap has almost closed. The picture shows how the light decays for one direction of incidence and is no test of a complete gap.
+Intensity of a light beam that falls from the upper left on a slab of 16 cells of the silica crystal (between the dashed lines), at a frequency 1.7% below the center of the complete gap (top) and at its center (bottom), calculated with TorchFDTD.
 
 ## The crystals
 
