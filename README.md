@@ -90,7 +90,7 @@ python figures/fig1.py
 
 The programs in `bands/` and `time_domain/` are the research programs in the form in which they were used. They are compact and only briefly commented.
 
-The archive on Zenodo (DOI 10.5281/zenodo.XXXXXXXX) contains the same files and in addition the recorded signals and fluxes of the time-domain calculations. For questions, please open an issue.
+The archive on Zenodo (DOI 10.5281/zenodo.25601299) contains the same files and in addition the recorded signals and fluxes of the time-domain calculations. For questions, please open an issue.
 
 ## Citation
 
@@ -110,7 +110,7 @@ If you use the crystals, the code or the data, please cite the article and the a
   publisher = {Zenodo},
   version   = {1.0.0},
   year      = {2026},
-  doi       = {10.5281/zenodo.XXXXXXXX}
+  doi       = {10.5281/zenodo.25601299}
 }
 ```
 
