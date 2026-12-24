@@ -1,0 +1,104 @@
+# Figures, tables and calculations
+
+Run the commands from the root of the repository unless a folder is given. The numbers of tables and sections are those of the Supplemental Material.
+
+## From the stored records (CPU, seconds)
+
+| result | command | records |
+|---|---|---|
+| Fig. 1 | `python figures/fig1.py` | `data/figures/bands_*.npz`, `data/figures/cell_silica.png` |
+| Fig. 2 | `python figures/fig2.py` | `data/figures/bragg_directions.npz`, `data/figures/figure2.json` |
+| Fig. S1 | `python figures/figs1.py` | `data/figures/fourier_components.npz` |
+| Fig. 3 | `python figures/fig3.py` | `data/slabs/index_1.52.json`, `data/slabs/silica_1.444.json` |
+| Fig. 4 | `python figures/fig4.py` | `data/figures/bound_curve.txt`, `exact_structures.txt`, `contrast.json` |
+| Table S3, gaps | `python tables.py gaps` | `data/edges/` |
+| Table S5, levels in the time domain | `python tables.py time` | `data/time_domain/` |
+| Table S6, covering of the zone | `python tables.py covering` | `data/covering/` |
+| Table S7, slabs (largest transmission) | `python tables.py slabs` | `data/slabs/` |
+| Table S8, tolerances | `python tables.py tolerance` | `data/tolerance/` |
+
+The figures are written to `figures/`. The font is Arial. Without it matplotlib takes another one and the figures look slightly different.
+
+`tables.py gaps` also prints the crystal of index 2.20 on the grids with 64 and 80 points. Its upper extremum moves from grid to grid, so that the outermost levels are extrapolated there. Close to the point H the signals do not resolve all levels. For the upper edges of the two silica crystals in Table S5 the number of the band is therefore that of the grid program.
+
+These data are made by
+
+- `python figures/bragg_directions.py` (directions of the Bragg planes in Fig. 2(a)),
+- `python bound/bound_curve.py` and `python bound/exact_structures.py` (writes the two text files of Fig. 4),
+- `python figures/render_cell.py crystals/silica_1.444.json OUT.png` (picture of the cell, before the change of color in `fig1.py`).
+
+Tables S1, S2, S4, S9 and S10 have no script here.
+
+## Full calculations
+
+These lines are run in the folder `bands/`. They show the arguments and environment variables of the final runs. Most take minutes to an hour on one GPU with 96 GB (NVIDIA GH200). `MEM` is the memory in bytes that a batch may use. `python` and `python3`, which the shell scripts call, have to be a version with PyTorch. `S` stands for `../crystals/search_format`.
+
+Search, starting from an earlier crystal of the same lattice and number of bands (index 1.52; the arguments are input, output name, lattice, bands, permittivity, minutes):
+
+```bash
+mkdir -p out
+GM=2.0 MEM=1.6e10 CQ=2.6 NA=1500 D0=.02 bash fine.sh START.jsonl P152 bcc 136 2.3104 35
+```
+
+`sstart.py` makes random starts and `seq.py` and `ex.py` optimize them.
+
+Whole-zone search with plane waves, then all separate extrema on the grids, then the extrema followed on each grid (silica):
+
+```bash
+S=../crystals/search_format
+GM=2.0 MEM=1.6e10 PW=.7,1.3 python verify2.py $S/silica_1.444.jsonl fX out/v.jsonl 2.6,3.0 8,12,14 1000 64,80,96
+GM=2.0 MEM=1.6e10 PW=.7,1.3 MA=128 python zone.py $S/silica_1.444.jsonl fX out/z.jsonl 2.6 8,12,14 1500 .001 64,80
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NT=60 python climb.py $S/silica_1.444.jsonl fX out/z.jsonl out/c.jsonl 64,80,96 .0005
+```
+
+`data/edges/` holds the output of `climb.py`. For a crystal with channels put `CHAN=$S/channels_silica_1.444.json` in front of the command.
+
+Covering of the Brillouin zone at a cut-off of 2.6 *k*<sub>n</sub> (48 processes with 4 threads; the energy that is excluded is found on a GPU first):
+
+```bash
+bash covering.sh $S/silica_1.444.jsonl fX 2.6 C1444 48 4
+```
+
+The covering refers to the discretized problem with a fixed set of plane waves and in floating-point arithmetic. It is meant to exclude that a Bloch vector was missed there. It is not a proof for Maxwell's equations in the continuum.
+
+Tolerances (silica; the crystal, cut-off, output, kind of deviation and amplitudes):
+
+```bash
+ME=96 MEM=1.6e10 python toler.py $S/silica_1.444.jsonl 2.3 out/strain.jsonl strain:001 0,.3,.6,.9,1.2
+ME=96 MEM=1.6e10 python toler.py $S/silica_1.444.jsonl 2.3 out/rough.jsonl rough:1:p .15,.3,.45,.6,.75,.9
+ME=96 MEM=1.6e10 python toler.py $S/silica_1.444.jsonl 2.3 out/voxel.jsonl voxel:001:2 1,2,3,4
+```
+
+Bands and density of states of Fig. 1:
+
+```bash
+MEM=1.6e10 python figs.py $S/silica_1.444.jsonl fX out/fig.npz 2.3
+```
+
+The time-domain calculations are run in the folder `time_domain/`:
+
+```bash
+mkdir -p out
+T=../data/time_domain/silica_1.444
+for N in 72 112 144; do python fdtd_bands.py $T/setup.json out 0,1 $N 0,1 688; done
+python gapfit.py $T/setup.json $T/ref.json out/N*.jsonl     # see the note below
+
+# slabs of 10, 20 and 30 cells and the reference without a slab
+mkdir -p out_slab
+cp ../data/slabs/edges_grid_silica_1.444.json out_slab/edges_grid.json     # band edges on the grid of the slabs
+for L in 0 10 20 30; do python slab.py ../data/slabs/setup_silica_1.444.json out_slab/s_40_10_L$L.npz 40 10,10 $L 3000 0; done
+python slabfit.py ../data/slabs/setup_silica_1.444.json out_slab
+
+# dipole in a cube of 9 cells of the crystal of index 1.52, and in air
+python emit.py ../data/slabs/setup_index_1.52.json out/e_0.npz 32 0 400 1
+python emit.py ../data/slabs/setup_index_1.52.json out/e_9.npz 32 9 1600 1
+python emitfit.py out/e_9.npz out/e_0.npz
+```
+
+`gapfit.py` stops for the silica crystals with the message that the band numbers are not unique, because levels close to H are not resolved. `python tables.py time` fits the same records in a narrower window.
+
+For the crystal of index 1.52 the slabs were calculated with 32 grid cells per period and 2000 periods. `fdtd_bands_ch.py` with `CHAN=channels_silica_1.444.json` takes the channels into account.
+
+## Separate check
+
+`independent/planewaves.py` is one of the two programs of Table S4. `gap.py` uses it. The second one, an iterative solver on a grid, is not part of this repository.

@@ -1,0 +1,123 @@
+{
+ "source": "published: A. Itin, arXiv:2611.32789",
+ "published": [
+  [
+   1.547,
+   0.308
+  ],
+  [
+   1.559,
+   0.56
+  ],
+  [
+   1.597,
+   0.76
+  ],
+  [
+   1.635,
+   0.93
+  ]
+ ],
+ "published_lowest": [
+  [
+   "bcc",
+   136,
+   1.547
+  ],
+  [
+   "fcc",
+   118,
+   1.677
+  ],
+  [
+   "sc",
+   88,
+   1.681
+  ]
+ ],
+ "two_bands_energy_width": [
+  [
+   2.0,
+   6.255
+  ],
+  [
+   2.2,
+   15.029
+  ],
+  [
+   2.5,
+   27.31
+  ],
+  [
+   3.0,
+   43.984
+  ]
+ ],
+ "closing_index": [
+  {
+   "lattice": "bcc",
+   "bands": 208,
+   "index": 1.391
+  },
+  {
+   "lattice": "bcc",
+   "bands": 136,
+   "index": 1.4193
+  },
+  {
+   "lattice": "bcc",
+   "bands": 12,
+   "index": 1.9262
+  },
+  {
+   "lattice": "bcc",
+   "bands": 26,
+   "index": 1.8802
+  },
+  {
+   "lattice": "fcc",
+   "bands": 118,
+   "index": 1.498
+  },
+  {
+   "lattice": "fcc",
+   "bands": 12,
+   "index": 1.7981
+  },
+  {
+   "lattice": "fcc",
+   "bands": 168,
+   "index": 1.529
+  },
+  {
+   "lattice": "fcc",
+   "bands": 196,
+   "index": 1.4947
+  },
+  {
+   "lattice": "fcc",
+   "bands": 30,
+   "index": 1.7079
+  },
+  {
+   "lattice": "fcc",
+   "bands": 44,
+   "index": 1.773
+  },
+  {
+   "lattice": "sc",
+   "bands": 28,
+   "index": 1.939
+  },
+  {
+   "lattice": "sc",
+   "bands": 40,
+   "index": 1.698
+  },
+  {
+   "lattice": "sc",
+   "bands": 96,
+   "index": 1.574
+  }
+ ]
+}
