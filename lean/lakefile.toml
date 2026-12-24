@@ -1,0 +1,15 @@
+name = "GapBound"
+defaultTargets = ["GapBound"]
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "GapBound"

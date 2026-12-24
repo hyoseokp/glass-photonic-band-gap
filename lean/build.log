@@ -1,0 +1,62 @@
+✔ [18447/18469] Built GapBound.Defs (6.2s)
+✔ [18449/18469] Built GapBound.Counting (14s)
+✔ [18451/18469] Built GapBound.Integrals (20s)
+✔ [18453/18469] Built GapBound.Average (8.6s)
+✔ [18455/18469] Built GapBound.LightAux (9.1s)
+✔ [18457/18469] Built GapBound.Light (14s)
+✔ [18459/18469] Built GapBound.Short (39s)
+✔ [18461/18469] Built GapBound.Main (14s)
+✔ [18463/18469] Built GapBound.Examples (9.8s)
+ℹ [18465/18469] Built GapBound.Axioms (8.0s)
+info: GapBound/Axioms.lean:13:0: 'GapBound.scalar_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:14:0: 'GapBound.light_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:17:0: 'GapBound.counting_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:18:0: 'GapBound.counting_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:19:0: 'GapBound.average_numPW' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:20:0: 'GapBound.average_sumOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:21:0: 'GapBound.average_sumIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:22:0: 'GapBound.scalar_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:23:0: 'GapBound.lintegral_uv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:24:0: 'GapBound.Fout_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:25:0: 'GapBound.Fin_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:26:0: 'GapBound.Iin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:27:0: 'GapBound.Iout_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:28:0: 'GapBound.lintegral_log_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:29:0: 'GapBound.C_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:30:0: 'GapBound.N0_diff_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:31:0: 'GapBound.scalar_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:32:0: 'GapBound.Iout_le_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:33:0: 'GapBound.scalar_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:34:0: 'GapBound.scalar_gap_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:35:0: 'GapBound.scalar_gap_law'' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:36:0: 'GapBound.scalar_gap_closed_of_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:37:0: 'GapBound.gm_lt_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:38:0: 'GapBound.scalar_gap_law_of_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:39:0: 'GapBound.scalar_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:42:0: 'GapBound.one_sub_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:43:0: 'GapBound.one_sub_rho_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:44:0: 'GapBound.rho_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:45:0: 'GapBound.schur_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:46:0: 'GapBound.polarization_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:47:0: 'GapBound.polarization_sum_turned' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:48:0: 'GapBound.light_counting_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:49:0: 'GapBound.magnetic_form_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:50:0: 'GapBound.light_counting_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:51:0: 'GapBound.average_sumOutE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:52:0: 'GapBound.average_sumInH' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:53:0: 'GapBound.light_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:54:0: 'GapBound.light_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:55:0: 'GapBound.light_gap_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:56:0: 'GapBound.light_gap_law'' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:57:0: 'GapBound.lclosed_of_lshort' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:58:0: 'GapBound.lclosed_lt_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:59:0: 'GapBound.light_gap_law_of_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:62:0: 'GapBound.freeStates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:63:0: 'GapBound.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GapBound/Axioms.lean:64:0: 'GapBound.uniform_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18467/18469] Built GapBound (8.9s)
+Build completed successfully (18469 jobs).
+
+real	1m56.152s
+user	0m0.015s
+sys	0m0.015s

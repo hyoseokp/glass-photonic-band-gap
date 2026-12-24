@@ -93,6 +93,7 @@ python figures/fig1.py
 | [`bands/`](bands) | search for crystals, band programs, covering of the zone, tolerances |
 | [`time_domain/`](time_domain) | levels, slabs, a light beam on a slab and emission of a dipole with TorchFDTD |
 | [`bound/`](bound) | curves of the upper bound on the width, exactly solvable scalar structures |
+| [`lean/`](lean) | Lean 4 proof of the upper bound on the width, with a list of what is proved and what is assumed |
 
 The programs in `bands/` and `time_domain/` are the research programs in the form in which they were used. They are compact and only briefly commented.
 
