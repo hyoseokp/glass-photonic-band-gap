@@ -6,8 +6,8 @@ authors:
   - family-names: Park
     given-names: Hyoseok
     affiliation: Department of Physics, Chungnam National University
-version: 1.1.0
-date-released: 2026-12-24
+version: 1.2.0
+date-released: 2026-12-26
 doi: 10.5281/zenodo.25601298
 repository-code: https://github.com/hyoseokp/glass-photonic-band-gap
 license: MIT
