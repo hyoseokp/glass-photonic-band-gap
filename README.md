@@ -1,8 +1,9 @@
 # Complete photonic band gap in silica glass
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.41370-b31b1b.svg)](https://arxiv.org/abs/2612.41370)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25601298.svg)](https://doi.org/10.5281/zenodo.25601298)
 
-Crystals, code and data for the article of this title by Hyoseok Park, Department of Physics, Chungnam National University, Daejeon, Republic of Korea (manuscript, December 2026, not yet published).
+Crystals, code and data for the article of this title by Hyoseok Park, Department of Physics, Chungnam National University, Daejeon, Republic of Korea ([arXiv:2612.41370](https://arxiv.org/abs/2612.41370)).
 
 In a complete photonic band gap light cannot propagate in any direction, whatever its polarization. The lower the refractive index of the material, the harder it is to open such a gap. This repository holds crystals of silica (index 1.444 at a wavelength of 1.55 &mu;m) and air for which we calculate a complete gap of 0.31% in frequency, and crystals with gaps at other indices between 1.40 and 2.5. The lowest index for which a complete gap had been calculated before is 1.547 ([A. Itin, arXiv:2611.32789](https://arxiv.org/abs/2611.32789)).
 
@@ -104,11 +105,12 @@ The archive on Zenodo (DOI 10.5281/zenodo.25601298, which leads to the latest ve
 If you use the crystals, the code or the data, please cite the article and the archive ([CITATION.cff](CITATION.cff)).
 
 ```bibtex
-@unpublished{park2026glass,
-  author = {Park, Hyoseok},
-  title  = {Complete photonic band gap in silica glass},
-  note   = {Manuscript},
-  year   = {2026}
+@misc{park2026glass,
+  author        = {Park, Hyoseok},
+  title         = {Complete photonic band gap in silica glass},
+  year          = {2026},
+  eprint        = {2612.41370},
+  archivePrefix = {arXiv}
 }
 
 @misc{park2026glassarchive,

@@ -12,10 +12,10 @@ doi: 10.5281/zenodo.25601298
 repository-code: https://github.com/hyoseokp/glass-photonic-band-gap
 license: MIT
 references:
-  - type: unpublished
+  - type: article
     title: "Complete photonic band gap in silica glass"
     authors:
       - family-names: Park
         given-names: Hyoseok
     year: 2026
-    notes: Manuscript
+    url: https://arxiv.org/abs/2612.41370
