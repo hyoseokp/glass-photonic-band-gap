@@ -7,7 +7,9 @@ Crystals, code and data for the article of this title by Hyoseok Park, Departmen
 
 In a complete photonic band gap light cannot propagate in any direction, whatever its polarization. The lower the refractive index of the material, the harder it is to open such a gap. This repository holds crystals of silica (index 1.444 at a wavelength of 1.55 &mu;m) and air for which we calculate a complete gap of 0.31% in frequency, and crystals with gaps at other indices between 1.40 and 2.5. The lowest index for which a complete gap had been calculated before is 1.547 ([A. Itin, arXiv:2611.32789](https://arxiv.org/abs/2611.32789)).
 
-All results are numerical. No crystal has been made, and absorption is neglected in the calculations of bands and slabs.
+All results for the crystals are numerical. No crystal has been made, and absorption is neglected in the calculations of bands and slabs.
+
+The article also derives an upper bound on the gap width at weak contrast. The core of this proof, for scalar waves and for light, is formalized in Lean 4 and compiles without `sorry`. [`lean/`](lean) contains the proof and lists what is proved and what is assumed.
 
 <p align="center"><img src="docs/images/silica_cell.png" width="380" alt="One cubic cell of the silica crystal"></p>
 
