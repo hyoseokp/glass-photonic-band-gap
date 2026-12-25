@@ -11,7 +11,7 @@ Run the commands from the root of the repository unless a folder is given. The n
 | Fig. S1 | `python figures/figs1.py` | `data/figures/fourier_components.npz` |
 | Fig. S2 | `python figures/figs2.py` | `data/figures/bands_index_1.52.npz`, `data/figures/cell_index_1.52.png`, `data/slabs/index_1.52.json` |
 | Fig. 3 | `python figures/fig3.py` | `data/slabs/silica_1.444.json`, `data/figures/beam_silica.npz` |
-| Fig. 4 | `python figures/fig4.py` | `data/figures/bound_curve.txt`, `exact_structures.txt`, `contrast.json` |
+| Fig. 4 | `python figures/fig4.py` | `data/figures/bound_curve.txt`, `contrast.json` |
 | Table S3, gaps | `python tables.py gaps` | `data/edges/` |
 | Table S5, levels in the time domain | `python tables.py time` | `data/time_domain/` |
 | Table S6, covering of the zone | `python tables.py covering` | `data/covering/` |
@@ -25,7 +25,7 @@ The figures are written to `figures/`. The font is Arial. Without it matplotlib 
 These data are made by
 
 - `python figures/bragg_directions.py` (directions of the Bragg planes in Fig. 2(a)),
-- `python bound/bound_curve.py` and `python bound/exact_structures.py` (writes the two text files of Fig. 4),
+- `python bound/bound_curve.py` and `python bound/exact_structures.py` (the first writes the curve of Fig. 4),
 - `python figures/render_cell.py crystals/silica_1.444.json OUT.png 2800` (picture of the cell; the stored one was drawn with one ray per pixel, `SS=1`, before the change of color in `fig1.py`).
 
 Tables S1, S2, S4, S9 and S10 have no script here.
