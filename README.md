@@ -37,7 +37,7 @@ Intensity of a light beam that falls from the upper left on a slab of 16 cells o
 | `index_1.70.json` | 1.70 | 136 | 2.21% | 2.46 |
 | `index_2.00.json` | 2.00 | 136 | 4.80% | 2.26 |
 
-The widths are limits for an infinitely fine grid. The lattice of these crystals is body-centered cubic. The gaps of `index_2.20.json` and `index_2.50.json` (about 6.6% and 8.8%) were calculated at fixed Bloch vectors and are not final. `other_band_numbers/` holds the best crystals found with other lattices and numbers of bands (Fig. 2(b) of the article). The index in these files is close to the one at which the gap closes, and the gaps are narrow; for `fcc_12` and `fcc_30` the extrapolated width is slightly negative, −0.04% and −0.03%. `two_bands/` holds the diamond-like crystals with two bands below the gap (Fig. 2(c)).
+The widths are limits for an infinitely fine grid. The lattice of these crystals is body-centered cubic. The gaps of `index_2.20.json` and `index_2.50.json` (about 6.6% and 8.8%) were calculated at fixed Bloch vectors and are not final. `other_band_numbers/` holds the best crystals found with other lattices and numbers of bands (Fig. 2(b) of the article). The index in these files is close to the one at which the gap closes, and the gaps are narrow; for `fcc_12` and `fcc_30` the extrapolated width is slightly negative, −0.04% and −0.03%. `two_bands/` holds the diamond-like crystals with two bands below the gap (Fig. 2(c)). `more_coefficients/` holds four silica crystals for which the optimization was continued with 3349, 6443, 11271 and 17764 coefficients. Their gaps are 0.310%, 0.306%, 0.298% and 0.293%.
 
 A crystal is a level function on a cubic cell of edge *a*,
 
@@ -91,7 +91,7 @@ python figures/fig1.py
 | [`crystals/`](crystals) | the crystals, and in `search_format/` the same crystals in the variables of the programs in `bands/` |
 | [`crystal.py`](crystal.py), [`gap.py`](gap.py), [`tables.py`](tables.py) | reading a crystal, quick check of the gap, tables |
 | [`data/`](data) | extrema of the bands on three grids, covering of the zone, levels in the time domain, transmission of slabs, tolerances, data of the figures |
-| [`figures/`](figures) | scripts of Figs. 1 to 4, S1 and S2, which write PNG and PDF files here |
+| [`figures/`](figures) | scripts of Figs. 1 to 4 and S1 to S3, which write PNG and PDF files here |
 | [`independent/`](independent) | a separate plane-wave program used to check the gaps |
 | [`bands/`](bands) | search for crystals, band programs, covering of the zone, tolerances |
 | [`time_domain/`](time_domain) | levels, slabs, a light beam on a slab and emission of a dipole with TorchFDTD |
@@ -119,7 +119,7 @@ If you use the crystals, the code or the data, please cite the article and the a
   author    = {Park, Hyoseok},
   title     = {Complete photonic band gap in silica glass: crystals, code and data},
   publisher = {Zenodo},
-  version   = {1.2.0},
+  version   = {1.3.0},
   year      = {2026},
   doi       = {10.5281/zenodo.25601298}
 }

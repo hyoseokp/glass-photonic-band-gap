@@ -33,7 +33,8 @@ def distance(a, b):
 
 def gaps():
     names = ["index_1.52", "silica_1.444", "silica_1.444_channels", "index_1.4142", "index_1.40", "index_1.40_channels",
-             "index_1.60", "index_1.70", "index_2.00", "index_2.20"]
+             "index_1.60", "index_1.70", "index_2.00", "index_2.20",
+             "silica_1.444_3349_pairs", "silica_1.444_6443_pairs", "silica_1.444_11271_pairs", "silica_1.444_17764_pairs"]
     for name in names:
         rows = [r for r in read(f"{DATA}/edges/{name}.jsonl") if r["tag"] == "climbed"]
         grids = sorted({r["M"] for r in rows})

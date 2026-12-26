@@ -10,6 +10,7 @@ Run the commands from the root of the repository unless a folder is given. The n
 | Fig. 2 | `python figures/fig2.py` | `data/figures/bragg_directions.npz`, `data/figures/figure2.json` |
 | Fig. S1 | `python figures/figs1.py` | `data/figures/fourier_components.npz` |
 | Fig. S2 | `python figures/figs2.py` | `data/figures/bands_index_1.52.npz`, `data/figures/cell_index_1.52.png`, `data/slabs/index_1.52.json` |
+| Fig. S3 | `python figures/figs3.py` | `data/figures/bands_index_1.40.npz`, `data/figures/cell_index_1.40.png` |
 | Fig. 3 | `python figures/fig3.py` | `data/slabs/silica_1.444.json`, `data/figures/beam_silica.npz` |
 | Fig. 4 | `python figures/fig4.py` | `data/figures/bound_curve.txt`, `contrast.json` |
 | Table S3, gaps | `python tables.py gaps` | `data/edges/` |
@@ -20,7 +21,7 @@ Run the commands from the root of the repository unless a folder is given. The n
 
 The figures are written to `figures/`. The font is Arial. Without it matplotlib takes another one and the figures look slightly different.
 
-`tables.py gaps` also prints the crystal of index 2.20 on the grids with 64 and 80 points. Its upper extremum moves from grid to grid, so that the outermost levels are extrapolated there. Close to the point H the signals do not resolve all levels. For the upper edges of the two silica crystals in Table S5 the number of the band is therefore that of the grid program.
+The last four rows of Table S3 are the records `data/edges/silica_1.444_*_pairs.jsonl`. `tables.py gaps` also prints the crystal of index 2.20 on the grids with 64 and 80 points. Its upper extremum moves from grid to grid, so that the outermost levels are extrapolated there. Close to the point H the signals do not resolve all levels. For the upper edges of the two silica crystals in Table S5 the number of the band is therefore that of the grid program.
 
 These data are made by
 
