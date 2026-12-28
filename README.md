@@ -52,7 +52,7 @@ The widths are limits for an infinitely fine grid. The lattice of these crystals
 | `index_1.3835.json` | 1.3835 | 23726 | 0.0040% | 0.007% |
 | `index_1.3833.json` | 1.3833 | 11271 | 0.0014% | 0.004% |
 
-These gaps open only on fine grids, first at 176, 192 and 224 points per edge in the order of the table. The widths are calculated at 20 to 24 Bloch vectors for each edge, selected in a search of the zone on coarser grids, and extrapolated from the four finest grids. The covering of the Brillouin zone was not calculated for these three crystals. They contain closed air bubbles. The levels are in `data/edges/near_closing_fine_grids.json`.
+These gaps open only on fine grids, first at 176, 192 and 224 points per edge in the order of the table. The widths are calculated at 20 to 24 Bloch vectors for each edge, selected in a search of the zone on coarser grids, and extrapolated from the four finest grids. For index 1.3835 the Brillouin zone was covered at a cut-off of 8 *k*<sub>n</sub> with 53,248 plane waves: a frequency in the gap is not reached by a mode of this plane-wave model at any Bloch vector (`bands/cover3.py`, 11,440 cubes, `data/covering_high_cutoff/index_1.3835.json`). At the 48 Bloch vectors the gap is open with plane waves from a cut-off of 6 *k*<sub>n</sub> on (`bands/pwfree.py`, `data/edges/index_1.3835_plane_waves.json`). For the other two crystals the covering was not calculated. All three contain closed air bubbles. The levels are in `data/edges/near_closing_fine_grids.json`.
 
 A crystal is a level function on a cubic cell of edge *a*,
 
@@ -137,7 +137,7 @@ If you use the crystals, the code or the data, please cite the article and the a
   author    = {Park, Hyoseok},
   title     = {Complete photonic band gap in silica glass: crystals, code and data},
   publisher = {Zenodo},
-  version   = {1.4.0},
+  version   = {1.5.0},
   year      = {2026},
   doi       = {10.5281/zenodo.25601298}
 }

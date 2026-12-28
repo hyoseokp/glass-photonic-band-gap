@@ -73,6 +73,15 @@ Covering of the Brillouin zone at a cut-off of 2.6 *k*<sub>n</sub> (48 processes
 bash covering.sh $S/silica_1.444.jsonl fX 2.6 C1444 48 4
 ```
 
+Covering for the crystal of index 1.3835 at a cut-off of 8 *k*<sub>n</sub>, on GPUs (part *i* of 68, about 25 minutes each on a GH200 GPU; all parts together cover the zone):
+
+```
+cd bands; S=../crystals/search_format
+MC=8 KP=1.45 PART=$i/68 python cover3.py $S/index_1.3835.jsonl 0 8 0.73805665 p$i.json
+```
+
+`cover3.py` eliminates the outer plane waves on 204 cubes with side (2&pi;/*a*)/8 and tests the reduced matrix on cubes with side (2&pi;/*a*)/32 or smaller. `pwfree.py` gives the levels at single Bloch vectors with up to 285,000 plane waves.
+
 The covering refers to the discretized problem with a fixed set of plane waves and in floating-point arithmetic. It is meant to exclude that a Bloch vector was missed there. It is not a proof for Maxwell's equations in the continuum.
 
 Tolerances (silica; the crystal, cut-off, output, kind of deviation and amplitudes):

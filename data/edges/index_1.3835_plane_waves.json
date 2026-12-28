@@ -1,0 +1,61 @@
+{
+ "description": "Edges of the gap of index_1.3835 at the 48 Bloch vectors of near_closing_fine_grids.json with plane waves (bands/pwfree.py), energies in units of (c0 kn)^2, width in percent of the frequency",
+ "rows": [
+  {
+   "cut": 5.0,
+   "waves": 13000,
+   "lower_edge": 0.7384695,
+   "upper_edge": 0.7383587,
+   "width_percent": -0.0075
+  },
+  {
+   "cut": 5.5,
+   "waves": 17303,
+   "lower_edge": 0.7383243,
+   "upper_edge": 0.7382947,
+   "width_percent": -0.002
+  },
+  {
+   "cut": 6.0,
+   "waves": 22464,
+   "lower_edge": 0.7382049,
+   "upper_edge": 0.7382153,
+   "width_percent": 0.0007
+  },
+  {
+   "cut": 7.0,
+   "waves": 35672,
+   "lower_edge": 0.7380694,
+   "upper_edge": 0.7381118,
+   "width_percent": 0.0029
+  },
+  {
+   "cut": 8.0,
+   "waves": 53248,
+   "lower_edge": 0.7380265,
+   "upper_edge": 0.7380868,
+   "width_percent": 0.0041
+  },
+  {
+   "cut": 10.0,
+   "waves": 104000,
+   "lower_edge": 0.7380812,
+   "upper_edge": 0.738154,
+   "width_percent": 0.0049
+  },
+  {
+   "cut": 12.0,
+   "waves": 179712,
+   "lower_edge": 0.7381139,
+   "upper_edge": 0.7381992,
+   "width_percent": 0.0058
+  },
+  {
+   "cut": 14.0,
+   "waves": 285376,
+   "lower_edge": 0.7381112,
+   "upper_edge": 0.7382023,
+   "width_percent": 0.0062
+  }
+ ]
+}
