@@ -20,7 +20,7 @@ Run the commands from the root of the repository unless a folder is given. The n
 | Table S7, slabs (largest transmission) | `python tables.py slabs` | `data/slabs/` |
 | Table S8, tolerances | `python tables.py tolerance` | `data/tolerance/` |
 
-`tables.py covering` also prints the crystal `silica_1.444_G1`, which is not in version 2 of the article. `data/edges/silica_1.444_G1_fine_grids.json` holds its levels at 28 Bloch vectors on grids with up to 176 points per edge.
+`tables.py gaps` and `tables.py covering` also print the crystal `silica_1.444_G1`, which is not in version 2 of the article. `data/edges/silica_1.444_G1_fine_grids.json` holds its levels at 28 Bloch vectors on grids with up to 176 points per edge.
 
 The figures are written to `figures/`. The font is Arial. Without it matplotlib takes another one and the figures look slightly different.
 

@@ -5,7 +5,7 @@
 
 Crystals, code and data for the article of this title by Hyoseok Park, Department of Physics, Chungnam National University, Daejeon, Republic of Korea ([arXiv:2612.41370](https://arxiv.org/abs/2612.41370)).
 
-In a complete photonic band gap light cannot propagate in any direction, whatever its polarization. The lower the refractive index of the material, the harder it is to open such a gap. This repository holds crystals of silica (index 1.444 at a wavelength of 1.55 &mu;m) and air for which we calculate a complete gap, the widest one 0.375% in frequency (`silica_1.444_G1.json`), and crystals with gaps at other indices between 1.40 and 2.5. The lowest index for which a complete gap had been calculated before is 1.547 ([A. Itin, arXiv:2611.32789](https://arxiv.org/abs/2611.32789)).
+In a complete photonic band gap light cannot propagate in any direction, whatever its polarization. The lower the refractive index of the material, the harder it is to open such a gap. This repository holds crystals of silica (index 1.444 at a wavelength of 1.55 &mu;m) and air for which we calculate a complete gap, the widest one 0.375% in frequency (`silica_1.444_G1.json`), and crystals with gaps at other indices between 1.383 and 2.5. The lowest index for which a complete gap had been calculated before is 1.547 ([A. Itin, arXiv:2611.32789](https://arxiv.org/abs/2611.32789)).
 
 The crystal `silica_1.444_G1.json` was found after version 2 of the article. That version describes `silica_1.444.json`, with a gap of 0.31%, from which the new crystal descends. Both crystals and their calculations are kept here.
 
@@ -42,7 +42,17 @@ Intensity of a light beam that falls from the upper left on a slab of 16 cells o
 
 The widths are limits for an infinitely fine grid. The lattice of these crystals is body-centered cubic. The gaps of `index_2.20.json` and `index_2.50.json` (about 6.6% and 8.8%) were calculated at fixed Bloch vectors and are not final. `other_band_numbers/` holds the best crystals found with other lattices and numbers of bands (Fig. 2(b) of the article). The index in these files is close to the one at which the gap closes, and the gaps are narrow; for `fcc_12` and `fcc_30` the extrapolated width is slightly negative, −0.04% and −0.03%. `two_bands/` holds the diamond-like crystals with two bands below the gap (Fig. 2(c)). `more_coefficients/` holds four silica crystals for which the optimization was continued with 3349, 6443, 11271 and 17764 coefficients. Their gaps are 0.310%, 0.306%, 0.298% and 0.293%. The fifth file there, `silica_1.444_11271_pairs_continued.json`, is the crystal after the first stage of the optimization that led from `silica_1.444.json` to `silica_1.444_G1.json`. `more_bands/` holds four silica crystals with 328, 424 and 444 bands below the gap. Their gaps, calculated with plane waves at a cut-off of 2.6 *k*<sub>n</sub>, are 0.08 to 0.10%.
 
-`silica_1.444_G1.json` has 23726 coefficients. The optimization was continued from `silica_1.444.json` in two stages, with all components up to 3.0 and then 3.85 times 2*k*<sub>n</sub>, where *k*<sub>n</sub> is the radius of the sphere that holds 208 free states per primitive cell. The width is the limit of grids with up to 176 points per edge at 28 Bloch vectors. On the grid with 96 points it is 0.357%. The covering of the Brillouin zone shows for the plane-wave model that a frequency in the gap is not reached at any Bloch vector. Both the solid and the air are connected through the whole crystal, so that no channels are needed. The time-domain calculations and the tolerances in `data/` belong to `silica_1.444.json`.
+`silica_1.444_G1.json` has 23726 coefficients. The optimization was continued from `silica_1.444.json` in two stages, with all components up to 3.0 and then 3.85 times 2*k*<sub>n</sub>, where *k*<sub>n</sub> is the radius of the sphere that holds 208 free states per primitive cell. The width is the limit of grids with up to 176 points per edge at 28 Bloch vectors. On the grid with 96 points it is 0.357%. A separate search for the band edges over the whole zone, on grids with 64, 80 and 96 points, gives a limit of 0.381% (`data/edges/silica_1.444_G1.jsonl`). The covering of the Brillouin zone shows for the plane-wave model that a frequency in the gap is not reached at any Bloch vector. Both the solid and the air are connected through the whole crystal, so that no channels are needed. The time-domain calculations and the tolerances in `data/` belong to `silica_1.444.json`.
+
+`near_closing/` holds three crystals close to the index at which the gap closes, optimized further from the crystals with 208 bands below the gap:
+
+| file in `crystals/near_closing/` | index | coefficients | gap, grid with 256 points | gap, limit |
+|---|---|---|---|---|
+| `index_1.3840.json` | 1.38399 | 23726 | 0.0063% | 0.008% |
+| `index_1.3835.json` | 1.3835 | 23726 | 0.0040% | 0.007% |
+| `index_1.3833.json` | 1.3833 | 11271 | 0.0014% | 0.004% |
+
+These gaps open only on fine grids, first at 176, 192 and 224 points per edge in the order of the table. The widths are calculated at 20 to 24 Bloch vectors for each edge, selected in a search of the zone on coarser grids, and extrapolated from the four finest grids. The covering of the Brillouin zone was not calculated for these three crystals. They contain closed air bubbles. The levels are in `data/edges/near_closing_fine_grids.json`.
 
 A crystal is a level function on a cubic cell of edge *a*,
 
