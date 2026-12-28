@@ -13,6 +13,7 @@ Run the commands from the root of the repository unless a folder is given. The n
 | Fig. S2 | `python figures/figs2.py` | `data/figures/bands_index_1.52.npz`, `data/figures/cell_index_1.52.png`, `data/slabs/index_1.52.json` |
 | Fig. S3 | `python figures/figs3.py` | `data/figures/bands_index_1.40.npz`, `data/figures/cell_index_1.40.png` |
 | Fig. 3 | `python figures/fig3.py` | `data/slabs/silica_1.444.json`, `data/figures/beam_silica.npz` |
+| the same for the crystal G1 | `python figures/fig3.py G1` | `data/slabs/silica_1.444_G1.json`, `data/figures/beam_silica_G1.npz` |
 | Fig. 4 | `python figures/fig4.py` | `data/figures/bound_curve.txt`, `contrast.json` |
 | Table S3, gaps | `python tables.py gaps` | `data/edges/` |
 | Table S5, levels in the time domain | `python tables.py time` | `data/time_domain/` |
@@ -20,7 +21,7 @@ Run the commands from the root of the repository unless a folder is given. The n
 | Table S7, slabs (largest transmission) | `python tables.py slabs` | `data/slabs/` |
 | Table S8, tolerances | `python tables.py tolerance` | `data/tolerance/` |
 
-`tables.py gaps` and `tables.py covering` also print the crystal `silica_1.444_G1`, which is not in version 2 of the article. `data/edges/silica_1.444_G1_fine_grids.json` holds its levels at 28 Bloch vectors on grids with up to 176 points per edge.
+`tables.py` also prints the crystal `silica_1.444_G1`, which is not in version 2 of the article. `data/edges/silica_1.444_G1_fine_grids.json` holds its levels at 28 Bloch vectors on grids with up to 176 points per edge.
 
 The figures are written to `figures/`. The font is Arial. Without it matplotlib takes another one and the figures look slightly different.
 
@@ -115,6 +116,8 @@ python emitfit.py out/e_9.npz out/e_0.npz
 `gapfit.py` stops for the silica crystals with the message that the band numbers are not unique, because levels close to H are not resolved. `python tables.py time` fits the same records in a narrower window.
 
 For the crystal of index 1.52 the slabs were calculated with 32 grid cells per period and 2000 periods. `fdtd_bands_ch.py` with `CHAN=channels_silica_1.444.json` takes the channels into account.
+
+The records of the crystal `silica_1.444_G1` were made with the same commands and `silica_1.444_G1` in place of `silica_1.444` (two Bloch vectors, `0` and `1`, for the levels).
 
 ## Separate check
 

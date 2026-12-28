@@ -79,7 +79,7 @@ def covering():
 
 def time():
     from time_domain.gapfit import limit, match, window
-    for name in ("index_1.52", "silica_1.444", "silica_1.444_channels", "index_1.4142", "index_1.40"):
+    for name in ("silica_1.444_G1", "index_1.52", "silica_1.444", "silica_1.444_channels", "index_1.4142", "index_1.40"):
         d = json.load(open(f"{DATA}/time_domain/{name}/setup.json"))
         ref = {r["k"]: r for r in json.load(open(f"{DATA}/time_domain/{name}/ref.json"))}
         runs = [json.loads(x) for p in glob.glob(f"{DATA}/time_domain/{name}/N*.jsonl") for x in open(p)]
@@ -107,8 +107,8 @@ def time():
 
 
 def slabs():
-    for name in ("index_1.52", "silica_1.444"):
-        r = json.load(open(f"{DATA}/slabs/{name}.json"))[0]
+    for name in ("silica_1.444_G1", "index_1.52", "silica_1.444"):
+        r = json.load(open(f"{DATA}/slabs/{name}.json"))[-1]  # finest grid
         f, gap = np.array(r["f"]), r["gap"]
         inside = (f > gap[0]) & (f < gap[1])
         mid = abs(f - sum(gap) / 2).argmin()
@@ -117,8 +117,8 @@ def slabs():
 
 
 def tolerance():
-    for name in ("index_1.52", "silica_1.444"):
-        for path in sorted(glob.glob(f"{DATA}/tolerance/{name}_*.jsonl")):
+    for name in ("silica_1.444_G1", "index_1.52", "silica_1.444"):
+        for path in sorted(f"{DATA}/tolerance/{name}_{x}.jsonl" for x in ("rough", "strain", "voxel")):
             table = collections.defaultdict(dict)
             for r in read(path):
                 table[r["kind"]][r["amp"]] = r["g"]
