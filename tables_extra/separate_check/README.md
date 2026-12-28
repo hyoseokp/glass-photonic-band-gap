@@ -1,11 +1,11 @@
-# Table S4 (Separate check): two independent programs and the calculation records
+# Table S5 (Separate check): two independent programs and the calculation records
 
 The programs use `independent/planewaves.py` and the files in `crystals/`. They need only numpy and scipy, and they run on the CPU alone. Run all commands in this folder.
 
 ## Printing the table and short tests
 
 ```
-python table_s4.py          # prints the rows of Table S4 from the records (records/), a few seconds
+python table_s4.py          # prints the rows of Table S5 from the records (records/), a few seconds
 python compare.py           # compares the two programs at one Bloch vector, about 20-40 s with 2 threads
 python fc_ittest.py         # compares the grid program with the exact solution of a layered crystal, about 1 min with 2 processes
 python fc_test.py           # tests the plane-wave program (uniform medium, layered crystal, diamond lattice), about 7 min with 8 threads
@@ -103,4 +103,4 @@ No record of the original commands remains. The arguments above were reconstruct
 - `scan_f152.npz` is a record calculated with the Fourier coefficients of an earlier stage (solid fraction 0.383357, final 0.383273). With the final coefficients, the energies at two points are higher by about 5e-5.
 - The 6-band calculation near Gamma can miss states or give wrong states. `table_s4.py` replaces these points with the 12-band results in `final.json`.
 - The direct calculations at 690 points for silica and index 1.40 are not in a separate file but in the array `W` of `kp_*.npz` (bands N-1..N+2 at each center point).
-- The second program of Table S4 (grid, iterative solver) is `fc_it.py` in this folder.
+- The second program of Table S5 (grid, iterative solver) is `fc_it.py` in this folder.

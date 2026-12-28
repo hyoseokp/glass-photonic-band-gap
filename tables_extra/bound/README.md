@@ -1,6 +1,6 @@
-# Table S9, S10
+# Tables S9 and S10 of version 1
 
-This folder recomputes Table S9 (contrast, upper bound and scattering of the three crystals) and Table S10 (scalar structures with M bands in each direction) of the Supplemental Material. No GPU is needed. The programs require numpy and scipy.
+This folder recomputes Table S9 (contrast, upper bound and scattering of the three crystals) and Table S10 (scalar structures with M bands in each direction) of the Supplemental Material of version 1 of the article. No GPU is needed. The programs require numpy and scipy.
 
 ## Commands
 

@@ -1,43 +1,43 @@
 # Figures, tables and calculations
 
-Run the commands from the root of the repository unless a folder is given. The numbers of tables and sections are those of the Supplemental Material.
+Run the commands from the root of the repository unless a folder is given. The numbers of tables and sections are those of the Supplemental Material of version 2 of the article. Results that only version 1 contains are marked.
 
 ## From the stored records (CPU, seconds)
 
 | result | command | records |
 |---|---|---|
-| Fig. 1 | `python figures/fig1.py` | `data/figures/bands_silica_1.444.npz`, `data/figures/cell_silica.png` |
-| crystal G1, drawn like Fig. 1 | `python figures/fig1.py G1` | `data/figures/bands_silica_1.444_G1.npz`, `data/figures/cell_silica_G1.png` |
+| Fig. 1 of version 1 | `python figures/fig1.py` | `data/figures/bands_silica_1.444.npz`, `data/figures/cell_silica.png` |
+| Fig. 1 | `python figures/fig1.py G1` | `data/figures/bands_silica_1.444_G1.npz`, `data/figures/cell_silica_G1.png` |
 | Fig. 2 | `python figures/fig2.py` | `data/figures/bragg_directions.npz`, `data/figures/figure2.json` |
 | Fig. S1 | `python figures/figs1.py` | `data/figures/fourier_components.npz` |
 | Fig. S2 | `python figures/figs2.py` | `data/figures/bands_index_1.52.npz`, `data/figures/cell_index_1.52.png`, `data/slabs/index_1.52.json` |
 | Fig. S3 | `python figures/figs3.py` | `data/figures/bands_index_1.40.npz`, `data/figures/cell_index_1.40.png` |
-| Fig. 3 | `python figures/fig3.py` | `data/slabs/silica_1.444.json`, `data/figures/beam_silica.npz` |
-| the same for the crystal G1 | `python figures/fig3.py G1` | `data/slabs/silica_1.444_G1.json`, `data/figures/beam_silica_G1.npz` |
-| Fig. 4 | `python figures/fig4.py` | `data/figures/bound_curve.txt`, `contrast.json` |
-| Table S3, gaps | `python tables.py gaps` | `data/edges/` |
-| Table S5, levels in the time domain | `python tables.py time` | `data/time_domain/` |
-| Table S6, covering of the zone | `python tables.py covering` | `data/covering/` |
-| Table S7, slabs (largest transmission) | `python tables.py slabs` | `data/slabs/` |
-| Table S8, tolerances | `python tables.py tolerance` | `data/tolerance/` |
+| Fig. 3 of version 1 | `python figures/fig3.py` | `data/slabs/silica_1.444.json`, `data/figures/beam_silica.npz` |
+| Fig. 3 | `python figures/fig3.py G1` | `data/slabs/silica_1.444_G1.json`, `data/figures/beam_silica_G1.npz` |
+| Fig. 4 of version 1 | `python figures/fig4.py` | `data/figures/bound_curve.txt`, `contrast.json` |
+| Table S4, gaps | `python tables.py gaps` | `data/edges/` |
+| Table S6, levels in the time domain | `python tables.py time` | `data/time_domain/` |
+| Table S7, covering of the zone | `python tables.py covering` | `data/covering/` |
+| Table S8, slabs (largest transmission) | `python tables.py slabs` | `data/slabs/` |
+| Table S9, tolerances | `python tables.py tolerance` | `data/tolerance/` |
 
-`tables.py` also prints the crystal `silica_1.444_G1`, which is not in version 2 of the article. `data/edges/silica_1.444_G1_fine_grids.json` holds its levels at 28 Bloch vectors on grids with up to 176 points per edge.
+`silica_1.444_G1` is the silica crystal of version 2, `silica_1.444` that of version 1. `tables.py` prints both. `data/edges/silica_1.444_G1_fine_grids.json` holds its levels at 28 Bloch vectors on grids with up to 176 points per edge.
 
 The figures are written to `figures/`. The font is Arial. Without it matplotlib takes another one and the figures look slightly different.
 
-The last four rows of Table S3 are the records `data/edges/silica_1.444_*_pairs.jsonl`. `tables.py gaps` also prints the crystal of index 2.20 on the grids with 64 and 80 points. Its upper extremum moves from grid to grid, so that the outermost levels are extrapolated there. Close to the point H the signals do not resolve all levels. For the upper edges of the two silica crystals in Table S5 the number of the band is therefore that of the grid program.
+The last four rows of Table S3 of version 1 are the records `data/edges/silica_1.444_*_pairs.jsonl`. `tables.py gaps` also prints the crystal of index 2.20 on the grids with 64 and 80 points. Its upper extremum moves from grid to grid, so that the outermost levels are extrapolated there. Close to the point H the signals do not resolve all levels. For the upper edges of the silica crystals in Table S6 the number of the band is therefore that of the grid program.
 
 These data are made by
 
 - `python figures/bragg_directions.py` (directions of the Bragg planes in Fig. 2(a)),
-- `python bound/bound_curve.py` and `python bound/exact_structures.py` (the first writes the curve of Fig. 4),
+- `python bound/bound_curve.py` and `python bound/exact_structures.py` (the first writes the curve of Fig. 4 of version 1),
 - `python figures/render_cell.py crystals/silica_1.444.json OUT.png 2800` (picture of the cell; the stored one was drawn with one ray per pixel, `SS=1`, before the change of color in `fig1.py`).
 
 Further tables, run from the root of the package:
 
 - `python tables_extra/geometry/table_s1.py` and `python tables_extra/geometry/table_s2.py` (Tables S1 and S2),
-- `python tables_extra/separate_check/table_s4.py` (Table S4),
-- `python tables_extra/bound/table_s9.py` and `python tables_extra/bound/table_s10.py` (Tables S9 and S10).
+- `python tables_extra/separate_check/table_s4.py` (Table S5),
+- `python tables_extra/bound/table_s9.py` and `python tables_extra/bound/table_s10.py` (Tables S9 and S10 of version 1).
 
 `table_s1.py` takes 1 to 2.5 minutes per column (about 30 s with `--quick`, without the lengths and thin parts), `table_s2.py` about 30 s.
 
@@ -121,4 +121,4 @@ The records of the crystal `silica_1.444_G1` were made with the same commands an
 
 ## Separate check
 
-`independent/planewaves.py` is one of the two programs of Table S4. `gap.py` uses it. The second one, an iterative solver on a grid, is `tables_extra/separate_check/fc_it.py`.
+`independent/planewaves.py` is one of the two programs of Table S5. `gap.py` uses it. The second one, an iterative solver on a grid, is `tables_extra/separate_check/fc_it.py`.

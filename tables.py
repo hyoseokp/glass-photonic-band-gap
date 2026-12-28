@@ -1,10 +1,10 @@
 """Recomputes the numbers of the tables of the Supplemental Material from the stored records.
 
-python tables.py gaps        Table S3: gaps on grids of 64, 80 and 96 points and their limit
-python tables.py covering    Table S6: covering of the Brillouin zone
-python tables.py time        Table S5: levels from the time domain
-python tables.py slabs       Table S7 (largest transmission) and Fig. 3: transmission of slabs
-python tables.py tolerance   Table S8: deviations at which the gap closes
+python tables.py gaps        Table S4: gaps on grids of 64, 80 and 96 points and their limit
+python tables.py covering    Table S7: covering of the Brillouin zone
+python tables.py time        Table S6: levels from the time domain
+python tables.py slabs       Table S8 (largest transmission) and Fig. 3: transmission of slabs
+python tables.py tolerance   Table S9: deviations at which the gap closes
 python tables.py             all of them
 """
 import collections

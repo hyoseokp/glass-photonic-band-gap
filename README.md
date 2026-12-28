@@ -7,11 +7,11 @@ Crystals, code and data for the article of this title by Hyoseok Park, Departmen
 
 In a complete photonic band gap light cannot propagate in any direction, whatever its polarization. The lower the refractive index of the material, the harder it is to open such a gap. This repository holds crystals of silica (index 1.444 at a wavelength of 1.55 &mu;m) and air for which we calculate a complete gap, the widest one 0.375% in frequency (`silica_1.444_G1.json`), and crystals with gaps at other indices between 1.383 and 2.5. The lowest index for which a complete gap had been calculated before is 1.547 ([A. Itin, arXiv:2611.32789](https://arxiv.org/abs/2611.32789)).
 
-The crystal `silica_1.444_G1.json` was found after version 2 of the article. That version describes `silica_1.444.json`, with a gap of 0.31%, from which the new crystal descends. Both crystals and their calculations are kept here.
+The silica crystal of the article, from version 2 on, is `silica_1.444_G1.json`. Version 1 describes `silica_1.444.json`, with a gap of 0.31%, from which the present crystal descends. Both crystals and their calculations are kept here.
 
 All results for the crystals are numerical. No crystal has been made, and absorption is neglected in the calculations of bands and slabs.
 
-The article also derives an upper bound on the gap width at weak contrast. The core of this proof, for scalar waves and for light, is formalized in Lean 4 and compiles without `sorry`. [`lean/`](lean) contains the proof and lists what is proved and what is assumed.
+Version 1 of the article also derives an upper bound on the gap width at weak contrast. The core of this proof, for scalar waves and for light, is formalized in Lean 4 and compiles without `sorry`. [`lean/`](lean) contains the proof and lists what is proved and what is assumed.
 
 <p align="center"><img src="docs/images/silica_cell.png" width="380" alt="One cubic cell of the silica crystal G1"></p>
 
@@ -88,17 +88,17 @@ This is sufficient for `crystal.py`, `gap.py`, `tables.py`, `bound/` and `figure
 # levels next to the gap at two Bloch vectors, with dense plane waves; seconds to a minute
 python gap.py crystals/silica_1.444.json
 
-# numbers of Tables S3 and S5 to S8 of the Supplemental Material from the stored records
+# numbers of Tables S4 and S6 to S9 of the Supplemental Material from the stored records
 python tables.py
 
-# Figs. 1 to 4 of the article, and the bands of the crystal G1 drawn like Fig. 1
-python figures/fig1.py
+# Fig. 1 of the article, and the same figure for the crystal of version 1
 python figures/fig1.py G1
+python figures/fig1.py
 ```
 
 `gap.py` prints 0.272% for silica with 1000 plane waves. This value is not converged, and two Bloch vectors do not show that a gap is complete. The search of the whole Brillouin zone, its covering with cubes and the extrapolation are described in the Supplemental Material. The records of these calculations are in `data/`.
 
-[docs/REPRODUCE.md](docs/REPRODUCE.md) lists the scripts behind the figures and Tables S3 and S5 to S8 (of Table S7 the largest transmissions) and the commands of the full calculations.
+[docs/REPRODUCE.md](docs/REPRODUCE.md) lists the scripts behind the figures and Tables S4 and S6 to S9 (of Table S8 the largest transmissions) and the commands of the full calculations.
 
 ## Contents
 
@@ -107,9 +107,9 @@ python figures/fig1.py G1
 | [`crystals/`](crystals) | the crystals, and in `search_format/` the same crystals in the variables of the programs in `bands/` |
 | [`crystal.py`](crystal.py), [`gap.py`](gap.py), [`tables.py`](tables.py) | reading a crystal, quick check of the gap, tables |
 | [`data/`](data) | extrema of the bands on three grids, covering of the zone, levels in the time domain, transmission of slabs, tolerances, data of the figures |
-| [`figures/`](figures) | scripts of Figs. 1 to 4 and S1 to S3, which write PNG and PDF files here |
+| [`figures/`](figures) | scripts of Figs. 1 to 3 and S1 to S3, and of Fig. 4 of version 1, which write PNG and PDF files here |
 | [`search_history/`](search_history) | the runs from random coefficients to `silica_1.444.json`, stage by stage, with programs, start files, commands and records |
-| [`tables_extra/`](tables_extra) | scripts of Tables S1, S2, S4, S9 and S10 |
+| [`tables_extra/`](tables_extra) | scripts of Tables S1, S2 and S5, and of Tables S9 and S10 of version 1 |
 | [`independent/`](independent) | a separate plane-wave program used to check the gaps |
 | [`bands/`](bands) | search for crystals, band programs, covering of the zone, tolerances |
 | [`time_domain/`](time_domain) | levels, slabs, a light beam on a slab and emission of a dipole with TorchFDTD |
@@ -145,4 +145,4 @@ If you use the crystals, the code or the data, please cite the article and the a
 
 ## Licenses
 
-The code is under the [MIT License](LICENSE), the crystals and the data are under [CC BY 4.0](LICENSE-DATA.md). The pictures in `docs/images/` (the crystal G1 drawn like Fig. 1, and a part of Fig. 3 of the article) are covered by neither license.
+The code is under the [MIT License](LICENSE), the crystals and the data are under [CC BY 4.0](LICENSE-DATA.md). The pictures in `docs/images/` (parts of Figs. 1 and 3 of the article) are covered by neither license.

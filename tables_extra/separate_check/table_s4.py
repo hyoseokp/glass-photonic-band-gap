@@ -1,4 +1,4 @@
-"""Rows of Table S4 (separate check) from the stored records.
+"""Rows of Table S5 (separate check) from the stored records.
 
 python table_s4.py            records/
 python table_s4.py FOLDER     results of a new calculation with the same file names
