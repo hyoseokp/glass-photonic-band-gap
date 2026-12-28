@@ -1,0 +1,17 @@
+bcc208_R_ex_s0: start 208at1.444 index 1.4440 stored gap +0.570 %, 1 files; waves 1828 kept 192 parameters 959 grid 72 k grids [12, 16] batch 46 k in model 1500
+bcc208_R_ex_s0a it 0 R 2.0851 index 1.4440 gap +0.313 expected index 1.4227 range 0.48 % | 1500 points, D 0.020, promised +0.162 kept +0.151 times 404: 64, 116s
+bcc208_R_ex_s0a it 1 R 2.0851 index 1.4440 gap +0.464 expected index 1.4071 range 0.40 % | 1500 points, D 0.026, promised +0.028 kept +0.024 times 583: 64, 116s
+bcc208_R_ex_s0a it 2 R 2.0851 index 1.4440 gap +0.488 expected index 1.4045 range 0.37 % | 1500 points, D 0.034, promised +0.011 kept +0.007 times 763: 64, 116s
+bcc208_R_ex_s0a it 3 R 2.0851 index 1.4440 gap +0.495 expected index 1.4044 range 0.37 % | 1500 points, D 0.034, promised +0.006 kept -0.003 (23 violate, 12 new) | 1512 points, D 0.034, promised +0.006 kept -0.003 (17 violate, 7 new) | 1519 points, D 0.020, promised +0.005 kept +0.002 (5 violate, 1 new) times 1175: 64, 348s
+bcc208_R_ex_s0a it 4 R 2.0851 index 1.4440 gap +0.497 expected index 1.4040 range 0.40 % | 1500 points, D 0.014, promised +0.003 kept -0.001 (0 violate, 0 new) times 1355: 64, 116s
+bcc208_R_ex_s0a it 5 R 2.0851 index 1.4440 gap +0.497 expected index 1.4041 range 0.40 % | 1500 points, D 0.010, promised +0.001 kept -0.001 times 1534: 64, 116s
+RESULT bcc208_R_ex_s0a n 208 index 1.4439875345722346 gap 0.49748873617530015 % fill 0.39986358217975443
+Terminated
+bcc208_R_ex_s0a n 208 R 2.0851 index 1.4440 stored gap 0.497 % fill 0.400
+corrected rule, cut 2.6: 1828 waves, k grids 8,12,14 + 1000 random, gap +0.4992 % (energy), mid 0.71065, 104s
+corrected rule, cut 3.0: 2808 waves, k grids 8,12,14 + 1000 random, gap +0.4482 % (energy), mid 0.70749, 502s
+bcc208_R_ex_s0a grid 64: fill 0.3986 edges 0.70552 0.70842 gap +0.410 % (energy) on 32 k-points, residual 1.9e-04, iterations up to 16, 360s
+bcc208_R_ex_s0a grid 80: fill 0.3986 edges 0.70524 0.70829 gap +0.432 % (energy) on 32 k-points, residual 1.9e-04, iterations up to 16, 724s
+bcc208_R_ex_s0a grid 96: fill 0.3986 edges 0.70510 0.70819 gap +0.437 % (energy) on 32 k-points, residual 2.0e-04, iterations up to 16, 1124s
+limit of the grid solver: edges 0.70477 0.70795 gap +0.4504 % (energy)
+VERIFY DONE 2712s

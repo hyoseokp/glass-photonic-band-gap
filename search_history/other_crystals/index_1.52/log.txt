@@ -1,0 +1,19 @@
+stretch 0.00 % -> 0.00 %, amplitudes kept 1.00000, pairs 1121 -> 2160
+bcc136_R_ex_s0: start bcc136_R_ex_s0a index 1.5200 stored gap +1.763 %, 1 files; waves 1195 kept 126 parameters 4321 grid 63 k grids [12, 16] batch 109 k in model 1500
+bcc136_R_ex_s0a it 0 R 2.3104 index 1.5200 gap +1.763 expected index 1.4309 range 0.37 % | 1500 points, D 0.020, promised +0.036 kept +0.027 times 240: 33, 61s
+bcc136_R_ex_s0a it 1 R 2.3104 index 1.5200 gap +1.791 expected index 1.4298 range 0.46 % | 1500 points, D 0.026, promised +0.029 kept +0.022 times 407: 72, 94s
+bcc136_R_ex_s0a it 2 R 2.3104 index 1.5200 gap +1.813 expected index 1.4280 range 0.44 % | 1500 points, D 0.034, promised +0.031 kept -0.012 (176 violate, 108 new) | 1608 points, D 0.034, promised +0.030 kept -0.010 (172 violate, 78 new) | 1686 points, D 0.020, promised +0.019 kept +0.006 (78 violate, 25 new) times 769: 72, 289s
+bcc136_R_ex_s0a it 3 R 2.3104 index 1.5200 gap +1.819 expected index 1.4286 range 0.56 % | 1500 points, D 0.014, promised +0.016 kept -0.000 (80 violate, 34 new) | 1534 points, D 0.014, promised +0.014 kept -0.000 (67 violate, 17 new) | 1551 points, D 0.010, promised +0.010 kept +0.005 (11 violate, 4 new) times 1263: 79, 415s
+bcc136_R_ex_s0a it 4 R 2.3104 index 1.5200 gap +1.824 expected index 1.4282 range 0.48 % | 1500 points, D 0.010, promised +0.006 kept +0.005 times 1467: 98, 105s
+bcc136_R_ex_s0a it 5 R 2.3104 index 1.5200 gap +1.830 expected index 1.4280 range 0.47 % | 1500 points, D 0.013, promised +0.007 kept +0.003 (3 violate, 1 new) | 1501 points, D 0.013, promised +0.006 kept +0.004 times 1760: 81, 212s
+bcc136_R_ex_s0a it 6 R 2.3104 index 1.5200 gap +1.833 expected index 1.4279 range 0.44 % | 1500 points, D 0.013, promised +0.010 kept -0.003 (51 violate, 21 new) | 1521 points, D 0.013, promised +0.009 kept -0.002 (40 violate, 13 new) | 1534 points, D 0.010, promised +0.006 kept +0.003 times 2116: 72, 285s
+RESULT bcc136_R_ex_s0a n 136 index 1.52 gap 1.8358409940371083 % fill 0.38497002870366964
+RESULT bcc136_R_ex_s0 lowest index 1.52 gap 1.8358409940371083 %
+bcc136_R_ex_s0a n 136 R 2.3104 index 1.5200 stored gap 1.836 % fill 0.385
+corrected rule, cut 2.6: 1195 waves, k grids 10,14,16 + 1000 random, gap +1.8358 % (energy), mid 0.68172, 81s
+corrected rule, cut 3.0: 1836 waves, k grids 10,14,16 + 1000 random, gap +1.7462 % (energy), mid 0.67773, 329s
+bcc136_R_ex_s0a grid 64: fill 0.3832 edges 0.67143 0.68228 gap +1.603 % (energy) on 32 k-points, residual 1.9e-04, iterations up to 15, 252s
+bcc136_R_ex_s0a grid 80: fill 0.3833 edges 0.67110 0.68214 gap +1.630 % (energy) on 32 k-points, residual 2.0e-04, iterations up to 15, 493s
+bcc136_R_ex_s0a grid 96: fill 0.3833 edges 0.67095 0.68209 gap +1.646 % (energy) on 32 k-points, residual 1.9e-04, iterations up to 16, 405s
+limit of the grid solver: edges 0.67060 0.68198 gap +1.6825 % (energy)
+VERIFY DONE 1480s

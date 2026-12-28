@@ -1,0 +1,13 @@
+stretch 0.00 % -> 0.00 %, amplitudes kept 1.00000, pairs 1731 -> 3349
+bcc208_R_ex_s0: start bcc208_R_ex_s0a index 1.4440 stored gap +0.666 %, 1 files; waves 1828 kept 192 parameters 6699 grid 72 k grids [12, 16] batch 46 k in model 1500
+bcc208_R_ex_s0a it 0 R 2.0851 index 1.4440 gap +0.460 expected index 1.4383 range 0.47 % | 1500 points, D 0.020, promised +0.186 kept +0.181 times 414: 66, 117s
+bcc208_R_ex_s0a it 1 R 2.0851 index 1.4440 gap +0.641 expected index 1.4216 range 0.35 % | 1500 points, D 0.026, promised +0.035 kept +0.024 times 594: 64, 116s
+bcc208_R_ex_s0a it 2 R 2.0851 index 1.4440 gap +0.665 expected index 1.4197 range 0.37 % | 1500 points, D 0.026, promised +0.022 kept +0.015 times 777: 65, 118s
+bcc208_R_ex_s0a it 3 R 2.0851 index 1.4440 gap +0.680 expected index 1.4188 range 0.36 % | 1500 points, D 0.026, promised +0.017 kept +0.012 times 993: 65, 150s
+bcc208_R_ex_s0a it 4 R 2.0851 index 1.4440 gap +0.692 expected index 1.4180 range 0.38 % | 1500 points, D 0.026, promised +0.013 kept +0.010 times 1201: 90, 119s
+bcc208_R_ex_s0a it 5 R 2.0851 index 1.4440 gap +0.702 expected index 1.4173 range 0.40 % | 1500 points, D 0.026, promised +0.012 kept +0.009 times 1388: 66, 121s
+bcc208_R_ex_s0a it 6 R 2.0851 index 1.4440 gap +0.711 expected index 1.4167 range 0.37 % | 1500 points, D 0.026, promised +0.013 kept -0.010 (22 violate, 11 new) | 1511 points, D 0.026, promised +0.015 kept +0.002 (29 violate, 6 new) | 1517 points, D 0.026, promised +0.015 kept -0.001 (16 violate, 0 new) times 1904: 92, 424s
+bcc208_R_ex_s0a it 7 R 2.0851 index 1.4440 gap +0.713 expected index 1.4168 range 0.40 % | 1500 points, D 0.018, promised +0.011 kept -0.002 (19 violate, 10 new) | 1510 points, D 0.018, promised +0.011 kept +0.000 (13 violate, 4 new) | 1514 points, D 0.018, promised +0.010 kept -0.003 (15 violate, 5 new) times 2492: 66, 522s
+bcc208_R_ex_s0a it 8 R 2.0851 index 1.4440 gap +0.713 expected index 1.4166 range 0.38 % | 1500 points, D 0.013, promised +0.009 kept +0.003 (1 violate, 0 new) times 2929: 176, 261s
+RESULT bcc208_R_ex_s0a n 208 index 1.444 gap 0.7166845060164365 % fill 0.39832473534875
+bcc208_R_ex_s0b it 0 R 2.0851 index 1.4440 gap -0.505 expected index 1.5089 range 0.72 % | 1500 points, D 0.020, promised +0.612 kept +0.599 times 1033: 139, 296s

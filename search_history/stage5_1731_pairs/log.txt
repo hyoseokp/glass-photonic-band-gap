@@ -1,0 +1,22 @@
+stretch 0.00 % -> 0.00 %, amplitudes kept 1.00000, pairs 479 -> 1731
+bcc208_R_ex_s0: start bcc208_R_ex_s0a index 1.4440 stored gap +0.497 %, 1 files; waves 832 kept 192 parameters 3463 grid 55 k grids [12, 16] batch 225 k in model 2000
+bcc208_R_ex_s0a it 0 R 2.0851 index 1.4440 gap +0.269 expected index 1.4570 range 1.64 % | 2000 points, D 0.030, promised +0.275 kept +0.227 times 123: 31, 32s
+bcc208_R_ex_s0a it 1 R 2.0851 index 1.4440 gap +0.496 expected index 1.4345 range 1.10 % | 2000 points, D 0.039, promised +0.085 kept +0.077 times 185: 30, 32s
+bcc208_R_ex_s0a it 2 R 2.0851 index 1.4440 gap +0.573 expected index 1.4272 range 1.34 % | 2000 points, D 0.051, promised +0.050 kept +0.034 times 247: 30, 32s
+bcc208_R_ex_s0a it 3 R 2.0851 index 1.4440 gap +0.607 expected index 1.4244 range 1.37 % | 2000 points, D 0.051, promised +0.035 kept +0.023 times 309: 30, 32s
+bcc208_R_ex_s0a it 4 R 2.0851 index 1.4440 gap +0.630 expected index 1.4226 range 1.44 % | 2000 points, D 0.051, promised +0.033 kept -0.031 (101 violate, 70 new) | 2070 points, D 0.051, promised +0.033 kept -0.016 (93 violate, 37 new) | 2107 points, D 0.030, promised +0.021 kept +0.004 (62 violate, 23 new) times 436: 30, 97s
+bcc208_R_ex_s0a it 5 R 2.0851 index 1.4440 gap +0.633 expected index 1.4222 range 1.40 % | 2000 points, D 0.021, promised +0.019 kept -0.000 (23 violate, 15 new) | 2015 points, D 0.021, promised +0.022 kept +0.004 (34 violate, 14 new) | 2029 points, D 0.021, promised +0.022 kept +0.004 (24 violate, 2 new) times 561: 30, 96s
+bcc208_R_ex_s0a it 6 R 2.0851 index 1.4440 gap +0.638 expected index 1.4221 range 1.43 % | 2000 points, D 0.015, promised +0.019 kept +0.007 (17 violate, 5 new) | 2005 points, D 0.015, promised +0.021 kept +0.007 (20 violate, 7 new) | 2012 points, D 0.015, promised +0.021 kept +0.008 (19 violate, 2 new) times 686: 30, 96s
+bcc208_R_ex_s0a it 7 R 2.0851 index 1.4440 gap +0.646 expected index 1.4212 range 1.30 % | 2000 points, D 0.010, promised +0.009 kept +0.006 times 748: 30, 32s
+bcc208_R_ex_s0a it 8 R 2.0851 index 1.4440 gap +0.652 expected index 1.4208 range 1.42 % | 2000 points, D 0.010, promised +0.005 kept +0.003 times 809: 30, 32s
+bcc208_R_ex_s0a it 9 R 2.0851 index 1.4440 gap +0.655 expected index 1.4205 range 1.44 % | 2000 points, D 0.010, promised +0.008 kept +0.006 times 870: 30, 32s
+bcc208_R_ex_s0a it 10 R 2.0851 index 1.4440 gap +0.661 expected index 1.4200 range 1.38 % | 2000 points, D 0.014, promised +0.006 kept +0.004 times 932: 30, 32s
+bcc208_R_ex_s0a it 11 R 2.0851 index 1.4440 gap +0.664 expected index 1.4197 range 1.22 % | 2000 points, D 0.014, promised +0.004 kept +0.002 (10 violate, 4 new) | 2004 points, D 0.014, promised +0.004 kept +0.002 (7 violate, 0 new) times 1025: 30, 64s
+bcc208_R_ex_s0a it 12 R 2.0851 index 1.4440 gap +0.666 expected index 1.4196 range 1.42 % | 2000 points, D 0.010, promised +0.002 kept +0.000 (5 violate, 1 new) | 2001 points, D 0.010, promised +0.002 kept +0.000 (1 violate, 0 new) times 1119: 30, 64s
+RESULT bcc208_R_ex_s0a n 208 index 1.444 gap 0.6664398996163304 % fill 0.4088111106328082
+bcc208_R_ex_s0b it 0 R 2.0851 index 1.4440 gap +0.471 expected index 1.4374 range 0.48 % | 2000 points, D 0.030, promised +0.195 kept +0.101 times 138: 30, 32s
+bcc208_R_ex_s0b it 1 R 2.0851 index 1.4440 gap +0.572 expected index 1.4282 range 1.45 % | 2000 points, D 0.030, promised +0.096 kept +0.086 times 200: 30, 32s
+RESULT bcc208_R_ex_s0b n 208 index 1.444 gap 0.6581500106532355 % fill 0.4086810855149258
+RESULT bcc208_R_ex_s0 lowest index 1.444 gap 0.6664398996163304 %
+stretch 0.00 % -> 0.00 %, amplitudes kept 1.00000, pairs 1731 -> 1731
+bcc208_R_ex_s0: start bcc208_R_ex_s0a index 1.4440 stored gap +0.666 %, 1 files; waves 1828 kept 192 parameters 3463 grid 72 k grids [12, 16] batch 46 k in model 1500

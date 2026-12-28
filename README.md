@@ -5,28 +5,31 @@
 
 Crystals, code and data for the article of this title by Hyoseok Park, Department of Physics, Chungnam National University, Daejeon, Republic of Korea ([arXiv:2612.41370](https://arxiv.org/abs/2612.41370)).
 
-In a complete photonic band gap light cannot propagate in any direction, whatever its polarization. The lower the refractive index of the material, the harder it is to open such a gap. This repository holds crystals of silica (index 1.444 at a wavelength of 1.55 &mu;m) and air for which we calculate a complete gap of 0.31% in frequency, and crystals with gaps at other indices between 1.40 and 2.5. The lowest index for which a complete gap had been calculated before is 1.547 ([A. Itin, arXiv:2611.32789](https://arxiv.org/abs/2611.32789)).
+In a complete photonic band gap light cannot propagate in any direction, whatever its polarization. The lower the refractive index of the material, the harder it is to open such a gap. This repository holds crystals of silica (index 1.444 at a wavelength of 1.55 &mu;m) and air for which we calculate a complete gap, the widest one 0.375% in frequency (`silica_1.444_G1.json`), and crystals with gaps at other indices between 1.40 and 2.5. The lowest index for which a complete gap had been calculated before is 1.547 ([A. Itin, arXiv:2611.32789](https://arxiv.org/abs/2611.32789)).
+
+The crystal `silica_1.444_G1.json` was found after version 2 of the article. That version describes `silica_1.444.json`, with a gap of 0.31%, from which the new crystal descends. Both crystals and their calculations are kept here.
 
 All results for the crystals are numerical. No crystal has been made, and absorption is neglected in the calculations of bands and slabs.
 
 The article also derives an upper bound on the gap width at weak contrast. The core of this proof, for scalar waves and for light, is formalized in Lean 4 and compiles without `sorry`. [`lean/`](lean) contains the proof and lists what is proved and what is assumed.
 
-<p align="center"><img src="docs/images/silica_cell.png" width="380" alt="One cubic cell of the silica crystal"></p>
+<p align="center"><img src="docs/images/silica_cell.png" width="380" alt="One cubic cell of the silica crystal G1"></p>
 
-One cubic cell of the silica crystal. *a* is the period, &lambda; the vacuum wavelength at midgap.
+One cubic cell of the silica crystal `silica_1.444_G1.json`. *a* is the period, &lambda; the vacuum wavelength at midgap.
 
 ![Levels near the gap and density of states for silica](docs/images/band_gaps.png)
 
-Levels near the gap along lines in the Brillouin zone, and the density of states (DOS) divided by that of a homogeneous medium with equally many states below the gap, for silica. The complete gap is shaded. The levels shown, calculated with plane waves, are about 0.5% too high in frequency.
+Levels near the gap along lines in the Brillouin zone, and the density of states (DOS) divided by that of a homogeneous medium with equally many states below the gap, for the same crystal. The complete gap is shaded. The levels shown, calculated with plane waves at a cut-off of 2.3 *k*<sub>n</sub>, are about 0.4% too high in frequency, and the shaded gap between them is 0.30% wide. The number 0.375% is the limit of fine grids.
 
 ![Light beam on a slab of the silica crystal below the gap and at the gap](docs/images/beam.png)
 
-Intensity of a light beam that falls from the upper left on a slab of 16 cells of the silica crystal (between the dashed lines), at a frequency 1.7% below the center of the complete gap (top) and at its center (bottom), calculated with TorchFDTD.
+Intensity of a light beam that falls from the upper left on a slab of 16 cells of the crystal `silica_1.444.json` (between the dashed lines), at a frequency 1.7% below the center of the complete gap (top) and at its center (bottom), calculated with TorchFDTD.
 
 ## The crystals
 
 | file in [`crystals/`](crystals) | index | bands below the gap | gap in frequency | period *a*/&lambda; |
 |---|---|---|---|---|
+| **`silica_1.444_G1.json`** | 1.444 | 208 | **0.375%** | 3.10 |
 | `silica_1.444.json` | 1.444 | 208 | 0.310% | 3.09 |
 | the same with `channels_silica_1.444.json` | 1.444 | 208 | 0.291% | 3.09 |
 | `index_1.52.json` | 1.52 | 136 | 0.836% | 2.62 |
@@ -37,23 +40,25 @@ Intensity of a light beam that falls from the upper left on a slab of 16 cells o
 | `index_1.70.json` | 1.70 | 136 | 2.21% | 2.46 |
 | `index_2.00.json` | 2.00 | 136 | 4.80% | 2.26 |
 
-The widths are limits for an infinitely fine grid. The lattice of these crystals is body-centered cubic. The gaps of `index_2.20.json` and `index_2.50.json` (about 6.6% and 8.8%) were calculated at fixed Bloch vectors and are not final. `other_band_numbers/` holds the best crystals found with other lattices and numbers of bands (Fig. 2(b) of the article). The index in these files is close to the one at which the gap closes, and the gaps are narrow; for `fcc_12` and `fcc_30` the extrapolated width is slightly negative, −0.04% and −0.03%. `two_bands/` holds the diamond-like crystals with two bands below the gap (Fig. 2(c)). `more_coefficients/` holds four silica crystals for which the optimization was continued with 3349, 6443, 11271 and 17764 coefficients. Their gaps are 0.310%, 0.306%, 0.298% and 0.293%.
+The widths are limits for an infinitely fine grid. The lattice of these crystals is body-centered cubic. The gaps of `index_2.20.json` and `index_2.50.json` (about 6.6% and 8.8%) were calculated at fixed Bloch vectors and are not final. `other_band_numbers/` holds the best crystals found with other lattices and numbers of bands (Fig. 2(b) of the article). The index in these files is close to the one at which the gap closes, and the gaps are narrow; for `fcc_12` and `fcc_30` the extrapolated width is slightly negative, −0.04% and −0.03%. `two_bands/` holds the diamond-like crystals with two bands below the gap (Fig. 2(c)). `more_coefficients/` holds four silica crystals for which the optimization was continued with 3349, 6443, 11271 and 17764 coefficients. Their gaps are 0.310%, 0.306%, 0.298% and 0.293%. The fifth file there, `silica_1.444_11271_pairs_continued.json`, is the crystal after the first stage of the optimization that led from `silica_1.444.json` to `silica_1.444_G1.json`. `more_bands/` holds four silica crystals with 328, 424 and 444 bands below the gap. Their gaps, calculated with plane waves at a cut-off of 2.6 *k*<sub>n</sub>, are 0.08 to 0.10%.
+
+`silica_1.444_G1.json` has 23726 coefficients. The optimization was continued from `silica_1.444.json` in two stages, with all components up to 3.0 and then 3.85 times 2*k*<sub>n</sub>, where *k*<sub>n</sub> is the radius of the sphere that holds 208 free states per primitive cell. The width is the limit of grids with up to 176 points per edge at 28 Bloch vectors. On the grid with 96 points it is 0.357%. The covering of the Brillouin zone shows for the plane-wave model that a frequency in the gap is not reached at any Bloch vector. Both the solid and the air are connected through the whole crystal, so that no channels are needed. The time-domain calculations and the tolerances in `data/` belong to `silica_1.444.json`.
 
 A crystal is a level function on a cubic cell of edge *a*,
 
 *L*(**r**) = *y*<sub>0</sub> + &Sigma;<sub>**h**</sub> [*c*<sub>**h**</sub> exp(2&pi;*i* **h**&middot;**r**/*a*) + c.c.],
 
-with the dielectric where *L* > 0 and air elsewhere. The file gives `y0`, the integer vectors `hkl` and the real and imaginary parts `re` and `im` of the coefficients. `limiting_bloch_vectors` are the vectors of the highest level below and of the lowest level above the gap on the finest grid, in units of 2&pi;/*a*. The channels are round and connect the closed air bubbles with the open air. Their radius, centers and vectors are in units of *a*. `period_over_wavelength` in `other_band_numbers/` and `two_bands/` comes from the search with plane waves and is approximate.
+with the dielectric where *L* > 0 and air elsewhere. The file gives `y0`, the integer vectors `hkl` and the real and imaginary parts `re` and `im` of the coefficients. `limiting_bloch_vectors` are the vectors of the highest level below and of the lowest level above the gap on the finest grid, in units of 2&pi;/*a*. The channels are round and connect the closed air bubbles with the open air. Their radius, centers and vectors are in units of *a*. `silica_1.444_11271_pairs_continued.json` lists six vectors close to the edges. The files in `more_bands/` list none, so that `gap.py` does not run for them. `period_over_wavelength` in `other_band_numbers/`, `more_bands/` and `two_bands/` comes from the search with plane waves and is approximate.
 
 ```bash
 # properties of the crystal
-python crystal.py crystals/silica_1.444.json
+python crystal.py crystals/silica_1.444_G1.json
 
 # the solid on 128 x 128 x 128 points of the cubic cell, with the channels
 python crystal.py crystals/silica_1.444.json --channels crystals/channels_silica_1.444.json --grid 128 silica.npz
 ```
 
-For the 1.55 &mu;m wavelength the period of the silica crystal is 4.79 &mu;m. The structure can be scaled to any other wavelength at which the material has the same index.
+For the 1.55 &mu;m wavelength the period is 4.81 &mu;m for `silica_1.444_G1.json` and 4.79 &mu;m for `silica_1.444.json`. The structure can be scaled to any other wavelength at which the material has the same index.
 
 ## Installation
 
@@ -76,8 +81,9 @@ python gap.py crystals/silica_1.444.json
 # numbers of Tables S3 and S5 to S8 of the Supplemental Material from the stored records
 python tables.py
 
-# Figs. 1 to 4 of the article
+# Figs. 1 to 4 of the article, and the bands of the crystal G1 drawn like Fig. 1
 python figures/fig1.py
+python figures/fig1.py G1
 ```
 
 `gap.py` prints 0.272% for silica with 1000 plane waves. This value is not converged, and two Bloch vectors do not show that a gap is complete. The search of the whole Brillouin zone, its covering with cubes and the extrapolation are described in the Supplemental Material. The records of these calculations are in `data/`.
@@ -92,6 +98,8 @@ python figures/fig1.py
 | [`crystal.py`](crystal.py), [`gap.py`](gap.py), [`tables.py`](tables.py) | reading a crystal, quick check of the gap, tables |
 | [`data/`](data) | extrema of the bands on three grids, covering of the zone, levels in the time domain, transmission of slabs, tolerances, data of the figures |
 | [`figures/`](figures) | scripts of Figs. 1 to 4 and S1 to S3, which write PNG and PDF files here |
+| [`search_history/`](search_history) | the runs from random coefficients to `silica_1.444.json`, stage by stage, with programs, start files, commands and records |
+| [`tables_extra/`](tables_extra) | scripts of Tables S1, S2, S4, S9 and S10 |
 | [`independent/`](independent) | a separate plane-wave program used to check the gaps |
 | [`bands/`](bands) | search for crystals, band programs, covering of the zone, tolerances |
 | [`time_domain/`](time_domain) | levels, slabs, a light beam on a slab and emission of a dipole with TorchFDTD |
@@ -119,7 +127,7 @@ If you use the crystals, the code or the data, please cite the article and the a
   author    = {Park, Hyoseok},
   title     = {Complete photonic band gap in silica glass: crystals, code and data},
   publisher = {Zenodo},
-  version   = {1.3.0},
+  version   = {1.4.0},
   year      = {2026},
   doi       = {10.5281/zenodo.25601298}
 }
@@ -127,4 +135,4 @@ If you use the crystals, the code or the data, please cite the article and the a
 
 ## Licenses
 
-The code is under the [MIT License](LICENSE), the crystals and the data are under [CC BY 4.0](LICENSE-DATA.md). The pictures in `docs/images/` are parts of Figs. 1 and 3 of the article and are covered by neither license.
+The code is under the [MIT License](LICENSE), the crystals and the data are under [CC BY 4.0](LICENSE-DATA.md). The pictures in `docs/images/` (the crystal G1 drawn like Fig. 1, and a part of Fig. 3 of the article) are covered by neither license.

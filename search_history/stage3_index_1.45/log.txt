@@ -1,0 +1,84 @@
+bcc208_R_ex_s0: start bcc208_R_seq-file_s0.0c index 1.4500 stored gap +0.293 %, 3 files; waves 832 kept 192 parameters 959 grid 55 k grids [12, 16] batch 225 k in model 2400
+bcc208_R_ex_s0a it 0 R 2.1025 index 1.4500 gap +0.182 expected index 1.4719 range 1.71 % | 2400 points, D 0.030, promised +0.324 kept +0.280 times 127: 36, 36s
+bcc208_R_ex_s0a it 1 R 2.1025 index 1.4500 gap +0.462 expected index 1.4299 range 0.56 % | 2400 points, D 0.039, promised +0.108 kept +0.075 times 198: 35, 35s
+bcc208_R_ex_s0a it 2 R 2.1025 index 1.4500 gap +0.536 expected index 1.4244 range 0.41 % | 2400 points, D 0.039, promised +0.041 kept +0.021 times 269: 35, 36s
+bcc208_R_ex_s0a it 3 R 2.1025 index 1.4500 gap +0.557 expected index 1.4229 range 0.42 % | 2400 points, D 0.039, promised +0.017 kept -0.004 | 2800 points, D 0.039, promised +0.017 kept -0.000 | 3200 points, D 0.023, promised +0.013 kept +0.002 times 430: 35, 126s
+bcc208_R_ex_s0a it 4 R 2.1025 index 1.4500 gap +0.560 expected index 1.4231 range 0.21 % | 2400 points, D 0.016, promised +0.010 kept +0.003 | 2800 points, D 0.016, promised +0.009 kept +0.002 | 3200 points, D 0.016, promised +0.009 kept +0.002 times 592: 36, 126s
+bcc208_R_ex_s0a it 5 R 2.1025 index 1.4500 gap +0.562 expected index 1.4228 range 0.49 % | 2400 points, D 0.011, promised +0.006 kept +0.001 | 2800 points, D 0.011, promised +0.005 kept +0.000 | 3200 points, D 0.011, promised +0.005 kept -0.000 times 753: 35, 126s
+RESULT bcc208_R_ex_s0a n 208 index 1.45 gap 0.5624992251020291 % fill 0.4056398306446704
+bcc208_R_ex_s0b it 0 R 2.1025 index 1.4500 gap -0.931 expected index 1.5597 range 0.94 % | 2400 points, D 0.030, promised +0.806 kept +0.795 times 150: 35, 35s
+bcc208_R_ex_s0b it 1 R 2.1025 index 1.4500 gap -0.136 expected index 1.4979 range 0.82 % | 2400 points, D 0.039, promised +0.415 kept +0.375 times 220: 35, 35s
+bcc208_R_ex_s0b it 2 R 2.1025 index 1.4500 gap +0.239 expected index 1.4568 range 0.65 % | 2400 points, D 0.051, promised +0.275 kept +0.201 times 291: 35, 36s
+bcc208_R_ex_s0b it 3 R 2.1025 index 1.4500 gap +0.440 expected index 1.4352 range 0.56 % | 2400 points, D 0.051, promised +0.136 kept +0.099 times 362: 35, 35s
+bcc208_R_ex_s0b it 4 R 2.1025 index 1.4500 gap +0.539 expected index 1.4254 range 0.51 % | 2400 points, D 0.051, promised +0.041 kept +0.008 | 2800 points, D 0.051, promised +0.040 kept +0.015 | 3200 points, D 0.051, promised +0.040 kept +0.016 times 523: 35, 126s
+bcc208_R_ex_s0b it 5 R 2.1025 index 1.4500 gap +0.555 expected index 1.4235 range 0.22 % | 2400 points, D 0.035, promised +0.024 kept +0.005 | 2800 points, D 0.035, promised +0.022 kept +0.005 | 3200 points, D 0.035, promised +0.021 kept +0.004 times 685: 35, 126s
+bcc208_R_ex_s0b it 6 R 2.1025 index 1.4500 gap +0.560 expected index 1.4233 range 0.44 % | 2400 points, D 0.025, promised +0.014 kept -0.004 | 2800 points, D 0.025, promised +0.016 kept -0.001 | 3200 points, D 0.015, promised +0.011 kept +0.003 times 846: 35, 125s
+bcc208_R_ex_s0b it 7 R 2.1025 index 1.4500 gap +0.563 expected index 1.4230 range 0.22 % | 2400 points, D 0.010, promised +0.008 kept +0.005 times 916: 35, 36s
+bcc208_R_ex_s0b it 8 R 2.1025 index 1.4500 gap +0.568 expected index 1.4226 range 0.48 % | 2400 points, D 0.010, promised +0.003 kept -0.000 | 2800 points, D 0.010, promised +0.002 kept -0.001 | 3200 points, D 0.010, promised +0.002 kept -0.001 times 1077: 35, 126s
+bcc208_R_ex_s0b it 9 R 2.1025 index 1.4500 gap +0.568 expected index 1.4227 range 0.48 % | 2400 points, D 0.010, promised +0.002 kept -0.000 | 2800 points, D 0.010, promised +0.002 kept -0.001 times 1193: 36, 80s
+bcc208_R_ex_s0b it 10 R 2.1025 index 1.4500 gap +0.568 expected index 1.4226 range 0.48 % | 2400 points, D 0.010, promised +0.002 kept -0.001 | 2800 points, D 0.010, promised +0.002 kept -0.001 times 1307: 35, 79s
+RESULT bcc208_R_ex_s0b n 208 index 1.45 gap 0.5676918935650196 % fill 0.40563156034777087
+bcc208_R_ex_s0c it 0 R 2.1025 index 1.4500 gap +0.113 expected index 1.4680 range 0.43 % | 2400 points, D 0.030, promised +0.377 kept +0.357 times 150: 35, 35s
+bcc208_R_ex_s0c it 1 R 2.1025 index 1.4500 gap +0.470 expected index 1.4323 range 0.51 % | 2400 points, D 0.039, promised +0.110 kept +0.073 times 221: 36, 35s
+bcc208_R_ex_s0c it 2 R 2.1025 index 1.4500 gap +0.542 expected index 1.4250 range 0.47 % | 2400 points, D 0.039, promised +0.035 kept +0.019 times 292: 35, 36s
+bcc208_R_ex_s0c it 3 R 2.1025 index 1.4500 gap +0.562 expected index 1.4232 range 0.47 % | 2400 points, D 0.039, promised +0.017 kept -0.028 | 2800 points, D 0.039, promised +0.016 kept -0.026 | 3200 points, D 0.023, promised +0.011 kept -0.001 times 453: 35, 126s
+bcc208_R_ex_s0c it 4 R 2.1025 index 1.4500 gap +0.562 expected index 1.4231 range 0.47 % | 2400 points, D 0.016, promised +0.010 kept +0.004 | 2800 points, D 0.016, promised +0.009 kept +0.003 | 3200 points, D 0.016, promised +0.009 kept +0.003 times 614: 35, 126s
+bcc208_R_ex_s0c it 5 R 2.1025 index 1.4500 gap +0.565 expected index 1.4229 range 0.56 % | 2400 points, D 0.011, promised +0.006 kept +0.003 times 685: 35, 36s
+RESULT bcc208_R_ex_s0c n 208 index 1.45 gap 0.5652350872137218 % fill 0.4058426206345282
+RESULT bcc208_R_ex_s0 lowest index 1.45 gap 0.5676918935650196 %
+bcc208_R_ex_s0: start bcc208_R_ex_s0b index 1.4500 stored gap +0.568 %, 1 files; waves 832 kept 273 parameters 959 grid 55 k grids [12, 16] batch 225 k in model 2400
+bcc208_R_ex_s0a it 0 R 2.1025 index 1.4500 gap +0.568 expected index 1.4226 range 1.53 % | 2400 points, D 0.030, promised +0.010 kept -0.009 | 2800 points, D 0.030, promised +0.008 kept -0.009 | 3200 points, D 0.018, promised +0.005 kept -0.005 times 284: 41, 170s
+bcc208_R_ex_s0a it 1 R 2.1025 index 1.4500 gap +0.568 expected index 1.4227 range 1.53 % | 2400 points, D 0.013, promised +0.004 kept -0.002 | 2800 points, D 0.013, promised +0.003 kept -0.003 | 3200 points, D 0.010, promised +0.002 kept -0.002 times 494: 40, 170s
+bcc208_R_ex_s0a it 2 R 2.1025 index 1.4500 gap +0.568 expected index 1.4227 range 1.53 % | 2400 points, D 0.010, promised +0.003 kept -0.001 | 2800 points, D 0.010, promised +0.002 kept -0.002 times 642: 40, 108s
+RESULT bcc208_R_ex_s0a n 208 index 1.45 gap 0.567700275100123 % fill 0.4056314590939831
+bcc208_R_ex_s0b it 0 R 2.1025 index 1.4500 gap -0.906 expected index 1.5594 range 2.13 % | 2400 points, D 0.030, promised +0.789 kept +0.773 times 191: 40, 49s
+bcc208_R_ex_s0b it 1 R 2.1025 index 1.4500 gap -0.133 expected index 1.4962 range 0.78 % | 2400 points, D 0.039, promised +0.411 kept +0.366 times 280: 40, 49s
+bcc208_R_ex_s0b it 2 R 2.1025 index 1.4500 gap +0.233 expected index 1.4573 range 0.56 % | 2400 points, D 0.051, promised +0.287 kept +0.213 times 369: 40, 49s
+bcc208_R_ex_s0b it 3 R 2.1025 index 1.4500 gap +0.446 expected index 1.4347 range 0.47 % | 2400 points, D 0.051, promised +0.126 kept +0.089 times 458: 40, 49s
+bcc208_R_ex_s0b it 4 R 2.1025 index 1.4500 gap +0.535 expected index 1.4259 range 0.44 % | 2400 points, D 0.051, promised +0.043 kept +0.022 times 547: 40, 49s
+bcc208_R_ex_s0b it 5 R 2.1025 index 1.4500 gap +0.557 expected index 1.4237 range 0.52 % | 2400 points, D 0.051, promised +0.029 kept -0.003 | 2800 points, D 0.051, promised +0.027 kept -0.003 | 3200 points, D 0.030, promised +0.019 kept +0.007 times 758: 40, 170s
+bcc208_R_ex_s0b it 6 R 2.1025 index 1.4500 gap +0.564 expected index 1.4231 range 0.21 % | 2400 points, D 0.021, promised +0.009 kept -0.001 | 2800 points, D 0.021, promised +0.009 kept -0.001 | 3200 points, D 0.013, promised +0.006 kept +0.001 times 968: 40, 170s
+bcc208_R_ex_s0b it 7 R 2.1025 index 1.4500 gap +0.565 expected index 1.4229 range 0.21 % | 2400 points, D 0.010, promised +0.006 kept +0.005 times 1057: 40, 49s
+bcc208_R_ex_s0b it 8 R 2.1025 index 1.4500 gap +0.570 expected index 1.4224 range 0.44 % | 2400 points, D 0.013, promised -0.001 kept -0.002 times 1146: 40, 49s
+bcc208_R_ex_s0b it 9 R 2.1025 index 1.4500 gap +0.570 expected index 1.4224 range 0.44 % | 2400 points, D 0.010, promised -0.001 kept -0.002 times 1235: 40, 49s
+bcc208_R_ex_s0b it 10 R 2.1025 index 1.4500 gap +0.570 expected index 1.4224 range 0.44 % | 2400 points, D 0.010, promised -0.001 kept -0.002 times 1325: 40, 49s
+RESULT bcc208_R_ex_s0b n 208 index 1.45 gap 0.5700753155320814 % fill 0.4055659723767804
+bcc208_R_ex_s0c it 0 R 2.1025 index 1.4500 gap +0.110 expected index 1.4682 range 0.43 % | 2400 points, D 0.030, promised +0.383 kept +0.361 times 198: 40, 49s
+bcc208_R_ex_s0c it 1 R 2.1025 index 1.4500 gap +0.470 expected index 1.4323 range 0.51 % | 2400 points, D 0.039, promised +0.108 kept +0.069 times 287: 40, 49s
+bcc208_R_ex_s0c it 2 R 2.1025 index 1.4500 gap +0.539 expected index 1.4253 range 0.47 % | 2400 points, D 0.039, promised +0.037 kept +0.018 | 2800 points, D 0.039, promised +0.038 kept +0.021 times 435: 40, 108s
+bcc208_R_ex_s0c it 3 R 2.1025 index 1.4500 gap +0.561 expected index 1.4232 range 0.26 % | 2400 points, D 0.039, promised +0.020 kept -0.019 | 2800 points, D 0.039, promised +0.019 kept -0.017 | 3200 points, D 0.023, promised +0.015 kept -0.000 times 646: 40, 171s
+bcc208_R_ex_s0c it 4 R 2.1025 index 1.4500 gap +0.561 expected index 1.4232 range 0.26 % | 2400 points, D 0.016, promised +0.012 kept +0.002 | 2800 points, D 0.016, promised +0.013 kept +0.003 | 3200 points, D 0.016, promised +0.012 kept +0.002 times 856: 40, 170s
+bcc208_R_ex_s0c it 5 R 2.1025 index 1.4500 gap +0.563 expected index 1.4231 range 0.30 % | 2400 points, D 0.011, promised +0.006 kept +0.001 | 2800 points, D 0.011, promised +0.006 kept +0.001 | 3200 points, D 0.011, promised +0.006 kept +0.001 times 1066: 40, 170s
+RESULT bcc208_R_ex_s0c n 208 index 1.45 gap 0.5632772648264875 % fill 0.40597110192974606
+bcc208_R_ex_s0d it 0 R 2.1025 index 1.4500 gap -0.875 expected index 1.5862 range 0.82 % | 2400 points, D 0.030, promised +0.912 kept +0.886 times 197: 40, 49s
+bcc208_R_ex_s0d it 1 R 2.1025 index 1.4500 gap +0.011 expected index 1.4817 range 0.66 % | 2400 points, D 0.039, promised +0.388 kept +0.353 times 286: 40, 49s
+bcc208_R_ex_s0d it 2 R 2.1025 index 1.4500 gap +0.364 expected index 1.4431 range 0.48 % | 2400 points, D 0.051, promised +0.192 kept +0.115 times 376: 40, 49s
+bcc208_R_ex_s0d it 3 R 2.1025 index 1.4500 gap +0.479 expected index 1.4315 range 0.50 % | 2400 points, D 0.051, promised +0.100 kept +0.070 times 465: 40, 49s
+bcc208_R_ex_s0d it 4 R 2.1025 index 1.4500 gap +0.548 expected index 1.4245 range 0.48 % | 2400 points, D 0.051, promised +0.035 kept +0.006 | 2800 points, D 0.051, promised +0.034 kept +0.004 | 3200 points, D 0.051, promised +0.032 kept +0.002 times 675: 40, 170s
+bcc208_R_ex_s0d it 5 R 2.1025 index 1.4500 gap +0.555 expected index 1.4238 range 0.50 % | 2400 points, D 0.035, promised +0.033 kept -0.010 | 2800 points, D 0.035, promised +0.032 kept -0.009 | 3200 points, D 0.021, promised +0.025 kept +0.006 times 885: 40, 170s
+bcc208_R_ex_s0d it 6 R 2.1025 index 1.4500 gap +0.561 expected index 1.4235 range 0.23 % | 2400 points, D 0.015, promised +0.014 kept +0.003 | 2800 points, D 0.015, promised +0.014 kept +0.002 | 3200 points, D 0.015, promised +0.014 kept +0.002 times 1096: 40, 170s
+bcc208_R_ex_s0d it 7 R 2.1025 index 1.4500 gap +0.564 expected index 1.4230 range 0.45 % | 2400 points, D 0.010, promised +0.010 kept +0.001 | 2800 points, D 0.010, promised +0.010 kept +0.001 | 3200 points, D 0.010, promised +0.010 kept +0.001 times 1305: 40, 170s
+bcc208_R_ex_s0d it 8 R 2.1025 index 1.4500 gap +0.565 expected index 1.4231 range 0.47 % | 2400 points, D 0.010, promised +0.008 kept +0.002 | 2800 points, D 0.010, promised +0.007 kept +0.001 | 3200 points, D 0.010, promised +0.006 kept +0.001 times 1516: 40, 170s
+RESULT bcc208_R_ex_s0d n 208 index 1.45 gap 0.5649860379089736 % fill 0.40494106603381386
+bcc208_R_ex_s0e it 0 R 2.1025 index 1.4500 gap +0.185 expected index 1.4624 range 0.38 % | 2400 points, D 0.030, promised +0.355 kept +0.320 times 198: 40, 49s
+bcc208_R_ex_s0e it 1 R 2.1025 index 1.4500 gap +0.505 expected index 1.4288 range 0.53 % | 2400 points, D 0.039, promised +0.078 kept +0.034 | 2800 points, D 0.039, promised +0.076 kept +0.035 | 3200 points, D 0.039, promised +0.078 kept +0.035 times 408: 40, 170s
+bcc208_R_ex_s0e it 2 R 2.1025 index 1.4500 gap +0.540 expected index 1.4255 range 0.23 % | 2400 points, D 0.027, promised +0.035 kept +0.013 | 2800 points, D 0.027, promised +0.035 kept +0.016 | 3200 points, D 0.027, promised +0.034 kept +0.016 times 618: 40, 170s
+bcc208_R_ex_s0e it 3 R 2.1025 index 1.4500 gap +0.556 expected index 1.4240 range 0.21 % | 2400 points, D 0.019, promised +0.018 kept -0.005 | 2800 points, D 0.019, promised +0.019 kept -0.005 | 3200 points, D 0.011, promised +0.015 kept +0.003 times 828: 40, 170s
+bcc208_R_ex_s0e it 4 R 2.1025 index 1.4500 gap +0.559 expected index 1.4234 range 0.23 % | 2400 points, D 0.010, promised +0.011 kept +0.007 times 917: 40, 49s
+bcc208_R_ex_s0e it 5 R 2.1025 index 1.4500 gap +0.566 expected index 1.4230 range 0.48 % | 2400 points, D 0.010, promised +0.005 kept -0.001 | 2800 points, D 0.010, promised +0.005 kept -0.002 | 3200 points, D 0.010, promised +0.005 kept -0.001 times 1128: 40, 170s
+bcc208_R_ex_s0e it 6 R 2.1025 index 1.4500 gap +0.566 expected index 1.4229 range 0.48 % | 2400 points, D 0.010, promised +0.005 kept -0.001 | 2800 points, D 0.010, promised +0.005 kept -0.001 | 3200 points, D 0.010, promised +0.005 kept -0.001 times 1338: 40, 170s
+bcc208_R_ex_s0e it 7 R 2.1025 index 1.4500 gap +0.566 expected index 1.4229 range 0.48 % | 2400 points, D 0.010, promised +0.005 kept -0.001 | 2800 points, D 0.010, promised +0.005 kept -0.001 | 3200 points, D 0.010, promised +0.006 kept -0.000 times 1548: 40, 170s
+RESULT bcc208_R_ex_s0e n 208 index 1.45 gap 0.5660422461761564 % fill 0.40520195181309787
+bcc208_R_ex_s0f it 0 R 2.1025 index 1.4500 gap +0.122 expected index 1.4687 range 0.44 % | 2400 points, D 0.030, promised +0.402 kept +0.342 times 198: 40, 49s
+bcc208_R_ex_s0f it 1 R 2.1025 index 1.4500 gap +0.465 expected index 1.4332 range 0.54 % | 2400 points, D 0.039, promised +0.118 kept +0.074 times 287: 40, 49s
+bcc208_R_ex_s0f it 2 R 2.1025 index 1.4500 gap +0.539 expected index 1.4256 range 0.47 % | 2400 points, D 0.039, promised +0.043 kept +0.025 times 376: 40, 49s
+bcc208_R_ex_s0f it 3 R 2.1025 index 1.4500 gap +0.564 expected index 1.4229 range 0.47 % | 2400 points, D 0.039, promised +0.018 kept -0.024 | 2800 points, D 0.039, promised +0.017 kept -0.022 | 3200 points, D 0.023, promised +0.012 kept -0.001 times 587: 40, 170s
+bcc208_R_ex_s0f it 4 R 2.1025 index 1.4500 gap +0.564 expected index 1.4230 range 0.47 % | 2400 points, D 0.016, promised +0.010 kept +0.002 | 2800 points, D 0.016, promised +0.010 kept +0.002 | 3200 points, D 0.016, promised +0.009 kept +0.002 times 797: 40, 170s
+bcc208_R_ex_s0f it 5 R 2.1025 index 1.4500 gap +0.566 expected index 1.4229 range 0.30 % | 2400 points, D 0.011, promised +0.006 kept +0.002 | 2800 points, D 0.011, promised +0.005 kept +0.001 | 3200 points, D 0.011, promised +0.005 kept +0.001 times 1007: 40, 171s
+RESULT bcc208_R_ex_s0f n 208 index 1.45 gap 0.5661554662977701 % fill 0.40569470393012896
+bcc208_R_ex_s0g it 0 R 2.1025 index 1.4500 gap -0.204 expected index 1.4992 range 0.60 % | 2400 points, D 0.030, promised +0.603 kept +0.562 times 198: 40, 49s
+bcc208_R_ex_s0g it 1 R 2.1025 index 1.4500 gap +0.358 expected index 1.4440 range 0.55 % | 2400 points, D 0.039, promised +0.201 kept +0.129 times 287: 40, 49s
+bcc208_R_ex_s0g it 2 R 2.1025 index 1.4500 gap +0.487 expected index 1.4308 range 0.48 % | 2400 points, D 0.039, promised +0.094 kept +0.066 times 376: 40, 49s
+bcc208_R_ex_s0g it 3 R 2.1025 index 1.4500 gap +0.553 expected index 1.4240 range 0.48 % | 2400 points, D 0.039, promised +0.026 kept +0.009 times 465: 40, 49s
+RESULT bcc208_R_ex_s0g n 208 index 1.45 gap 0.5616798184738476 % fill 0.4051165292864069
+RESULT bcc208_R_ex_s0 lowest index 1.45 gap 0.5700753155320814 %

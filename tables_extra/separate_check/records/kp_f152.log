@@ -1,0 +1,6 @@
+f152b 500 fff mesh 14 -> 464 centres x 617 sub-points = 286288
+  100   21 s | mesh points only: 0.67892 0.69011 gap 1.634 % | with sub-points: 0.67916 0.68896 gap 1.432 % | smallest direct gap 0.01170
+  200   37 s | mesh points only: 0.67892 0.68940 gap 1.531 % | with sub-points: 0.67933 0.68860 gap 1.355 % | smallest direct gap 0.01128
+  300   52 s | mesh points only: 0.67892 0.68940 gap 1.531 % | with sub-points: 0.67933 0.68860 gap 1.355 % | smallest direct gap 0.01128
+  400   67 s | mesh points only: 0.67892 0.68940 gap 1.531 % | with sub-points: 0.67936 0.68860 gap 1.351 % | smallest direct gap 0.01111
+  464   75 s | mesh points only: 0.67892 0.68940 gap 1.531 % | with sub-points: 0.67936 0.68860 gap 1.351 % | smallest direct gap 0.01111

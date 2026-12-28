@@ -5,3 +5,5 @@ __pycache__/
 /figures/*.pdf
 /figures/*.png
 /*.npz
+/search_history/**/out/
+/tables_extra/separate_check/work/

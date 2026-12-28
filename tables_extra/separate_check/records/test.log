@@ -1,0 +1,30 @@
+uniform hcs max rel. error of 200 bands 2.2e-15
+uniform direct max rel. error of 200 bands 2.1e-15
+uniform fff max rel. error of 200 bands 8.0e-15
+layers R=2.31 hcs    N= 300: rel. error bands 1-60: mean -3.91e-03  max |1.83e-02|
+layers R=2.31 hcs    N= 600: rel. error bands 1-60: mean -3.34e-03  max |1.30e-02|
+layers R=2.31 hcs    N=1200: rel. error bands 1-60: mean -2.76e-03  max |1.05e-02|
+layers R=2.31 direct N= 300: rel. error bands 1-60: mean +1.56e-02  max |3.10e-02|
+layers R=2.31 direct N= 600: rel. error bands 1-60: mean +1.26e-02  max |2.92e-02|
+layers R=2.31 direct N=1200: rel. error bands 1-60: mean +8.80e-03  max |1.85e-02|
+layers R=2.31 fff    N= 300: rel. error bands 1-60: mean +7.91e-04  max |2.82e-03|
+layers R=2.31 fff    N= 600: rel. error bands 1-60: mean +3.59e-04  max |1.71e-03|
+layers R=2.31 fff    N=1200: rel. error bands 1-60: mean +2.89e-04  max |1.05e-03|
+diamond air spheres eps 13 r .325 hcs    N= 150 fill(solid) 0.1915 edges 0.4890 0.6510 gap(freq) 28.43 % (published 29.6)
+diamond air spheres eps 13 r .325 hcs    N= 300 fill(solid) 0.1915 edges 0.4894 0.6533 gap(freq) 28.68 % (published 29.6)
+diamond air spheres eps 13 r .325 hcs    N= 600 fill(solid) 0.1915 edges 0.4896 0.6553 gap(freq) 28.93 % (published 29.6)
+diamond air spheres eps 13 r .325 fff    N= 150 fill(solid) 0.1915 edges 0.4922 0.6683 gap(freq) 30.34 % (published 29.6)
+diamond air spheres eps 13 r .325 fff    N= 300 fill(solid) 0.1915 edges 0.4921 0.6660 gap(freq) 30.02 % (published 29.6)
+diamond air spheres eps 13 r .325 fff    N= 600 fill(solid) 0.1915 edges 0.4915 0.6638 gap(freq) 29.84 % (published 29.6)
+diamond air spheres eps 13 r .325 direct N= 600 fill(solid) 0.1915 edges 0.5484 0.7283 gap(freq) 28.19 % (published 29.6)
+diamond spheres eps 11.56 r .25 hcs    N= 150 fill(solid) 0.4966 edges 0.3879 0.4300 gap(freq) 10.29 % (published 10.6)
+diamond spheres eps 11.56 r .25 hcs    N= 300 fill(solid) 0.4966 edges 0.3896 0.4329 gap(freq) 10.52 % (published 10.6)
+diamond spheres eps 11.56 r .25 hcs    N= 600 fill(solid) 0.4966 edges 0.3912 0.4353 gap(freq) 10.66 % (published 10.6)
+diamond spheres eps 11.56 r .25 fff    N= 150 fill(solid) 0.4966 edges 0.4077 0.4493 gap(freq) 9.72 % (published 10.6)
+diamond spheres eps 11.56 r .25 fff    N= 300 fill(solid) 0.4966 edges 0.4057 0.4493 gap(freq) 10.20 % (published 10.6)
+diamond spheres eps 11.56 r .25 fff    N= 600 fill(solid) 0.4966 edges 0.4038 0.4489 gap(freq) 10.58 % (published 10.6)
+diamond spheres eps 11.56 r .25 direct N= 600 fill(solid) 0.4966 edges 0.4136 0.4741 gap(freq) 13.63 % (published 10.6)
+
+real	6m47.439s
+user	0m0.015s
+sys	0m0.030s

@@ -7,6 +7,7 @@ Run the commands from the root of the repository unless a folder is given. The n
 | result | command | records |
 |---|---|---|
 | Fig. 1 | `python figures/fig1.py` | `data/figures/bands_silica_1.444.npz`, `data/figures/cell_silica.png` |
+| crystal G1, drawn like Fig. 1 | `python figures/fig1.py G1` | `data/figures/bands_silica_1.444_G1.npz`, `data/figures/cell_silica_G1.png` |
 | Fig. 2 | `python figures/fig2.py` | `data/figures/bragg_directions.npz`, `data/figures/figure2.json` |
 | Fig. S1 | `python figures/figs1.py` | `data/figures/fourier_components.npz` |
 | Fig. S2 | `python figures/figs2.py` | `data/figures/bands_index_1.52.npz`, `data/figures/cell_index_1.52.png`, `data/slabs/index_1.52.json` |
@@ -19,6 +20,8 @@ Run the commands from the root of the repository unless a folder is given. The n
 | Table S7, slabs (largest transmission) | `python tables.py slabs` | `data/slabs/` |
 | Table S8, tolerances | `python tables.py tolerance` | `data/tolerance/` |
 
+`tables.py covering` also prints the crystal `silica_1.444_G1`, which is not in version 2 of the article. `data/edges/silica_1.444_G1_fine_grids.json` holds its levels at 28 Bloch vectors on grids with up to 176 points per edge.
+
 The figures are written to `figures/`. The font is Arial. Without it matplotlib takes another one and the figures look slightly different.
 
 The last four rows of Table S3 are the records `data/edges/silica_1.444_*_pairs.jsonl`. `tables.py gaps` also prints the crystal of index 2.20 on the grids with 64 and 80 points. Its upper extremum moves from grid to grid, so that the outermost levels are extrapolated there. Close to the point H the signals do not resolve all levels. For the upper edges of the two silica crystals in Table S5 the number of the band is therefore that of the grid program.
@@ -29,7 +32,15 @@ These data are made by
 - `python bound/bound_curve.py` and `python bound/exact_structures.py` (the first writes the curve of Fig. 4),
 - `python figures/render_cell.py crystals/silica_1.444.json OUT.png 2800` (picture of the cell; the stored one was drawn with one ray per pixel, `SS=1`, before the change of color in `fig1.py`).
 
-Tables S1, S2, S4, S9 and S10 have no script here.
+Further tables, run from the root of the package:
+
+- `python tables_extra/geometry/table_s1.py` and `python tables_extra/geometry/table_s2.py` (Tables S1 and S2),
+- `python tables_extra/separate_check/table_s4.py` (Table S4),
+- `python tables_extra/bound/table_s9.py` and `python tables_extra/bound/table_s10.py` (Tables S9 and S10).
+
+`table_s1.py` takes 1 to 2.5 minutes per column (about 30 s with `--quick`, without the lengths and thin parts), `table_s2.py` about 30 s.
+
+`search_history/` holds the runs that led to the silica crystal, stage by stage, with programs, start files, commands and records.
 
 ## Full calculations
 
@@ -107,4 +118,4 @@ For the crystal of index 1.52 the slabs were calculated with 32 grid cells per p
 
 ## Separate check
 
-`independent/planewaves.py` is one of the two programs of Table S4. `gap.py` uses it. The second one, an iterative solver on a grid, is not part of this repository.
+`independent/planewaves.py` is one of the two programs of Table S4. `gap.py` uses it. The second one, an iterative solver on a grid, is `tables_extra/separate_check/fc_it.py`.

@@ -1,0 +1,11 @@
+f152 M 96 fill with voxel mean 0.383261
+f152 M 128 fill with voxel mean 0.383271
+f152 M 192 fill with voxel mean 0.383272
+f1444ch dict_keys(['channels']) fill 0.395799
+time 47.036174297332764
+f1444chflat dict_keys(['channels', 'cap']) fill 0.395900
+solid removed by channels (M=192): 0.000956 of the cell; channel volume 0.002341
+
+real	1m30.591s
+user	0m0.046s
+sys	0m0.046s

@@ -1,0 +1,15 @@
+stretch 0.00 % -> 0.00 %, amplitudes kept 1.00000, pairs 1731 -> 1731
+bcc208_R_ex_s0: start bcc208_R_ex_s0a index 1.4000 stored gap +0.321 %, 1 files; waves 1828 kept 192 parameters 3463 grid 72 k grids [12, 16] batch 46 k in model 1500
+bcc208_R_ex_s0a it 0 R 1.9600 index 1.4000 gap -0.080 expected index 1.4347 range 0.57 % | 1500 points, D 0.020, promised +0.196 kept +0.185 times 404: 64, 117s
+bcc208_R_ex_s0a it 1 R 1.9600 index 1.4000 gap +0.106 expected index 1.4228 range 0.45 % | 1500 points, D 0.026, promised +0.029 kept +0.024 times 682: 63, 214s
+bcc208_R_ex_s0a it 2 R 1.9600 index 1.4000 gap +0.129 expected index 1.4214 range 0.45 % | 1500 points, D 0.034, promised +0.017 kept +0.011 times 1084: 140, 262s
+bcc208_R_ex_s0a it 3 R 1.9600 index 1.4000 gap +0.140 expected index 1.4208 range 0.46 % | 1500 points, D 0.034, promised +0.012 kept -0.000 times 1554: 159, 310s
+RESULT bcc208_R_ex_s0a n 208 index 1.4 gap 0.13983021246618904 % fill 0.405462520118955
+RESULT bcc208_R_ex_s0 lowest index 1.4 gap 0.13983021246618904 %
+bcc208_R_ex_s0a n 208 R 1.9600 index 1.4000 stored gap 0.140 % fill 0.405
+corrected rule, cut 2.6: 1828 waves, k grids 8,12,14 + 1000 random, gap +0.1401 % (energy), mid 0.73036, 222s
+bcc208_R_ex_s0a grid 64: fill 0.4040 edges 0.72743 0.72765 gap +0.031 % (energy) on 32 k-points, residual 2.0e-04, iterations up to 15, 469s
+bcc208_R_ex_s0a grid 80: fill 0.4040 edges 0.72717 0.72764 gap +0.064 % (energy) on 32 k-points, residual 2.0e-04, iterations up to 16, 731s
+bcc208_R_ex_s0a grid 96: fill 0.4039 edges 0.72705 0.72764 gap +0.082 % (energy) on 32 k-points, residual 1.9e-04, iterations up to 17, 954s
+limit of the grid solver: edges 0.72677 0.72766 gap +0.1231 % (energy)
+VERIFY DONE 2378s

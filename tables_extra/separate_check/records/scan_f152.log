@@ -1,0 +1,11 @@
+f152 600 fff mesh 20 -> 1342 irreducible; 1807 k-points
+  200 k  73 s  lower edge 0.67755 upper 0.68909 gap 1.688 %
+  400 k  132 s  lower edge 0.67795 upper 0.68902 gap 1.620 %
+  600 k  194 s  lower edge 0.67852 upper 0.68901 gap 1.535 %
+  800 k  251 s  lower edge 0.67852 upper 0.68896 gap 1.528 %
+ 1000 k  309 s  lower edge 0.67852 upper 0.68896 gap 1.528 %
+ 1200 k  368 s  lower edge 0.67852 upper 0.68895 gap 1.526 %
+ 1400 k  429 s  lower edge 0.67852 upper 0.68895 gap 1.526 %
+ 1600 k  491 s  lower edge 0.67852 upper 0.68895 gap 1.526 %
+ 1800 k  553 s  lower edge 0.67852 upper 0.68895 gap 1.526 %
+ 1807 k  554 s  lower edge 0.67852 upper 0.68895 gap 1.526 %

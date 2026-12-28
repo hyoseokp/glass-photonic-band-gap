@@ -1,0 +1,8 @@
+f1400b 700 fff mesh 16 -> 690 centres x 617 sub-points = 425730
+  100   56 s | mesh points only: 0.73253 0.73305 gap 0.071 % | with sub-points: 0.73309 0.73267 gap -0.057 % | smallest direct gap 0.00177
+  200   98 s | mesh points only: 0.73263 0.73305 gap 0.058 % | with sub-points: 0.73373 0.73267 gap -0.144 % | smallest direct gap 0.00177
+  300  145 s | mesh points only: 0.73410 0.73305 gap -0.143 % | with sub-points: 0.73410 0.73267 gap -0.195 % | smallest direct gap 0.00177
+  400  196 s | mesh points only: 0.73410 0.73305 gap -0.143 % | with sub-points: 0.73410 0.73267 gap -0.195 % | smallest direct gap 0.00177
+  500  252 s | mesh points only: 0.73410 0.73305 gap -0.143 % | with sub-points: 0.73410 0.73267 gap -0.195 % | smallest direct gap 0.00177
+  600  302 s | mesh points only: 0.73410 0.73305 gap -0.143 % | with sub-points: 0.73410 0.73267 gap -0.195 % | smallest direct gap 0.00177
+  690  351 s | mesh points only: 0.73410 0.73305 gap -0.143 % | with sub-points: 0.73410 0.73267 gap -0.195 % | smallest direct gap 0.00168
