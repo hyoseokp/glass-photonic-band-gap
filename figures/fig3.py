@@ -1,4 +1,4 @@
-"""Figure 3: (a) largest transmission over all lateral Bloch vectors, (b),(c) section through a slab of 16 cells lit by a beam, below and at the centre of the complete gap"""
+"""Figure 4 of the article (Fig. 3 of version 1): (a) largest transmission over all lateral Bloch vectors, (b),(c) section through a slab of 16 cells lit by a beam, below and at the centre of the complete gap"""
 import os,sys
 G='_G1' if 'G1' in sys.argv[1:] else ''  # python fig3.py G1: the crystal silica_1.444_G1
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';D=ROOT+'data/figures/';OUT=ROOT+'figures/'

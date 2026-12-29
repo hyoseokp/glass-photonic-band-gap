@@ -1,6 +1,6 @@
 # Tables S1 and S2 (geometry of the crystals, best crystals of the other lattices)
 
-These programs recompute Tables S1 and S2 of the Supplemental Material. Run them from the top folder of the package. They need numpy, scipy and the package's `crystals/`, `data/`, `tables.py` and `bands/`. No GPU is needed.
+These programs recompute Tables S1 and S2 of the Supplemental Material. The silica columns of Table S1 are those of version 1 of the article (`silica_1.444` without and with channels). Run them from the top folder of the package. They need numpy, scipy and the package's `crystals/`, `data/`, `tables.py` and `bands/`. No GPU is needed.
 
 ## Files
 

@@ -1,4 +1,4 @@
-"""Figure 4 (End Matter): relative width in frequency against the rms contrast: bound for light and scalar waves, light crystals"""
+"""Figure 4 of version 1 (End Matter): relative width in frequency against the rms contrast: bound for light and scalar waves, light crystals"""
 import os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';D=ROOT+'data/figures/';OUT=ROOT+'figures/';
 import json,numpy as np,matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt

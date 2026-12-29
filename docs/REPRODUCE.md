@@ -1,6 +1,6 @@
 # Figures, tables and calculations
 
-Run the commands from the root of the repository unless a folder is given. The numbers of tables and sections are those of the Supplemental Material of version 2 of the article. Results that only version 1 contains are marked.
+Run the commands from the root of the repository unless a folder is given. The numbers of tables and sections are those of the Supplemental Material of version 2 of the article. Results that only version 1 contains are marked. Fig. 2 and the estimate of the gap width, Eq. (2), are those of the revised text after version 2.
 
 ## From the stored records (CPU, seconds)
 
@@ -9,11 +9,14 @@ Run the commands from the root of the repository unless a folder is given. The n
 | Fig. 1 of version 1 | `python figures/fig1.py` | `data/figures/bands_silica_1.444.npz`, `data/figures/cell_silica.png` |
 | Fig. 1 | `python figures/fig1.py G1` | `data/figures/bands_silica_1.444_G1.npz`, `data/figures/cell_silica_G1.png` |
 | Fig. 2 | `python figures/fig2.py` | `data/figures/bragg_directions.npz`, `data/figures/figure2.json` |
+| Eq. (2), estimated widths and closing indices | `python figures/estimate.py` | `crystals/`, `data/figures/figure2.json` |
+| Fig. 3 | `python figures/fig_design.py` | `search_history/`, `data/figures/bands_silica_1.444.npz`, `data/figures/edge_fields_silica_1.444.npz` |
 | Fig. S1 | `python figures/figs1.py` | `data/figures/fourier_components.npz` |
 | Fig. S2 | `python figures/figs2.py` | `data/figures/bands_index_1.52.npz`, `data/figures/cell_index_1.52.png`, `data/slabs/index_1.52.json` |
 | Fig. S3 | `python figures/figs3.py` | `data/figures/bands_index_1.40.npz`, `data/figures/cell_index_1.40.png` |
+| Fig. S4 | `python figures/figs4.py` | `data/figures/bands_index_1.3835.npz`, `data/figures/cell_index_1.3835.png` |
 | Fig. 3 of version 1 | `python figures/fig3.py` | `data/slabs/silica_1.444.json`, `data/figures/beam_silica.npz` |
-| Fig. 3 | `python figures/fig3.py G1` | `data/slabs/silica_1.444_G1.json`, `data/figures/beam_silica_G1.npz` |
+| Fig. 4 | `python figures/fig3.py G1` | `data/slabs/silica_1.444_G1.json`, `data/figures/beam_silica_G1.npz` |
 | Fig. 4 of version 1 | `python figures/fig4.py` | `data/figures/bound_curve.txt`, `contrast.json` |
 | Table S4, gaps | `python tables.py gaps` | `data/edges/` |
 | Table S6, levels in the time domain | `python tables.py time` | `data/time_domain/` |
@@ -23,19 +26,20 @@ Run the commands from the root of the repository unless a folder is given. The n
 
 `silica_1.444_G1` is the silica crystal of version 2, `silica_1.444` that of version 1. `tables.py` prints both. `data/edges/silica_1.444_G1_fine_grids.json` holds its levels at 28 Bloch vectors on grids with up to 176 points per edge.
 
-The figures are written to `figures/`. The font is Arial. Without it matplotlib takes another one and the figures look slightly different.
+The figures are written to `figures/`. The font is Arial (the article uses Times New Roman). Without it matplotlib takes another one and the figures look slightly different.
 
 The last four rows of Table S3 of version 1 are the records `data/edges/silica_1.444_*_pairs.jsonl`. `tables.py gaps` also prints the crystal of index 2.20 on the grids with 64 and 80 points. Its upper extremum moves from grid to grid, so that the outermost levels are extrapolated there. Close to the point H the signals do not resolve all levels. For the upper edges of the silica crystals in Table S6 the number of the band is therefore that of the grid program.
 
 These data are made by
 
 - `python figures/bragg_directions.py` (directions of the Bragg planes in Fig. 2(a)),
+- `python figures/edge_fields.py` (fields of the two modes at the edges of the gap in Fig. 3, plane waves on a CPU),
 - `python bound/bound_curve.py` and `python bound/exact_structures.py` (the first writes the curve of Fig. 4 of version 1),
 - `python figures/render_cell.py crystals/silica_1.444.json OUT.png 2800` (picture of the cell; the stored one was drawn with one ray per pixel, `SS=1`, before the change of color in `fig1.py`).
 
 Further tables, run from the root of the package:
 
-- `python tables_extra/geometry/table_s1.py` and `python tables_extra/geometry/table_s2.py` (Tables S1 and S2),
+- `python tables_extra/geometry/table_s1.py` and `python tables_extra/geometry/table_s2.py` (Tables S1 and S2; the silica columns of `table_s1.py` are those of version 1, `silica_1.444` without and with channels),
 - `python tables_extra/separate_check/table_s4.py` (Table S5),
 - `python tables_extra/bound/table_s9.py` and `python tables_extra/bound/table_s10.py` (Tables S9 and S10 of version 1).
 
@@ -92,10 +96,16 @@ ME=96 MEM=1.6e10 python toler.py $S/silica_1.444.jsonl 2.3 out/rough.jsonl rough
 ME=96 MEM=1.6e10 python toler.py $S/silica_1.444.jsonl 2.3 out/voxel.jsonl voxel:001:2 1,2,3,4
 ```
 
-Bands and density of states of Figs. 1 and S2:
+Bands and density of states of Figs. 1, S2 and S3:
 
 ```bash
 MEM=1.6e10 python figs.py $S/silica_1.444.jsonl fX out/fig.npz 2.3
+```
+
+The bands of Fig. S4 were calculated with `path.py` along the lines in the zone at a cut-off of 10 *k*<sub>n</sub> and on a mesh for the density of states at 7 *k*<sub>n</sub>, on 64 GPUs. The Bloch vectors are in `data/figures/bands_index_1.3835.npz` (`k_path` and `k_mesh`, in primitive coordinates) and are given to the program as a file `KS.npy`:
+
+```bash
+python path.py $S/index_1.3835.jsonl 0 10 KS.npy $i/64 out/p$i.npz
 ```
 
 The time-domain calculations are run in the folder `time_domain/`:
@@ -112,7 +122,7 @@ cp ../data/slabs/edges_grid_silica_1.444.json out_slab/edges_grid.json     # ban
 for N in 48 56 64; do for L in 0 10 20 30; do python slab.py ../data/slabs/setup_silica_1.444.json out_slab/s_${N}_5_L$L.npz $N 5,5 $L 3000 0; done; done
 python slabfit.py ../data/slabs/setup_silica_1.444.json out_slab
 
-# light beam on a slab of 16 cells, Fig. 3(b) and (c); writes the fields at 16 frequencies.
+# light beam on a slab of 16 cells, Fig. 4(b) and (c); writes the fields at 16 frequencies.
 # data/figures/beam_silica.npz holds the intensity at two of them, shifted sideways so that the beam meets the slab in the middle
 python beam.py ../data/slabs/setup_silica_1.444.json out/beam.npz 64 14 16 3000 35 3.5 14
 
