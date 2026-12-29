@@ -7,11 +7,11 @@ B,O,G,INK,MUT='#1f4fe0','#e3171f','#191919','#191919','#8a8a8a';V=json.load(open
 HT=2.3;fig=plt.figure(figsize=(7.,HT));ax=[fig.add_axes((x,y/HT,w,h/HT)) for x,y,w,h in ((.008,.62,.176,1.232),(.210,.62,.176,1.232),(.482,.6,.208,1.484),(.777,.6,.208,1.484))];Z=np.load(ROOT+'data/figures/bragg_directions.npz')
 v=np.array([.957,.203,.208]);v/=np.linalg.norm(v);r=np.cross([0,0,1.],v);r/=np.linalg.norm(r);u=np.cross(v,r);w=np.linspace(0,2*np.pi,241)
 for a,n,c,s in ((ax[0],'n12',B,'$N$ = 12, $n$ = 1.444'),(ax[1],'n208',O,'$N$ = 208, $n$ = 1.444')):
-    p=Z[n];g=p[:,:3]/np.linalg.norm(p[:,:3],axis=1)[:,None];g=np.c_[g@r,g@u,g@v];R=np.sqrt(2*p[:,3])/2;a.fill(np.cos(w),np.sin(w),color='#f4f4f4',lw=0,zorder=0);a.plot(np.cos(w),np.sin(w),color=MUT,lw=.7,zorder=4)
-    for d,o in sorted(zip(g,R),key=lambda t:t[0][2]):    # circle of each grating on the near side of the sphere, angular radius (|eps_G|/2<eps>)^(1/2)
+    p=Z[n];g=p[:,:3]/np.linalg.norm(p[:,:3],axis=1)[:,None];g=np.c_[g@r,g@u,g@v];R=.25*np.sqrt(p[:,3]);a.fill(np.cos(w),np.sin(w),color='#f4f4f4',lw=0,zorder=0);a.plot(np.cos(w),np.sin(w),color=MUT,lw=.7,zorder=4)
+    for d,o in sorted(zip(g,R),key=lambda t:t[0][2]):    # circle of each grating on the near side of the sphere, area proportional to the strength |eps_G|/<eps>
         e1=np.cross(d,[0,0,1.] if abs(d[2])<.9 else [1.,0,0]);e1/=np.linalg.norm(e1);e2=np.cross(d,e1);q=np.cos(o)*d+np.sin(o)*(np.cos(w)[:,None]*e1+np.sin(w)[:,None]*e2);f=1 if d[2]>=0 else -1;k=q[:,2]*f<0;q[k,:2]/=np.linalg.norm(q[k,:2],axis=1)[:,None]    # parts behind the rim are put on the rim
         
-        if f>0:a.fill(q[:,0],q[:,1],fc=c,alpha=.28,lw=0,zorder=3);a.plot(q[:,0],q[:,1],color=c,lw=.35,alpha=.9,zorder=3.5)
+        if f>0:a.fill(q[:,0],q[:,1],fc=c,lw=0,zorder=3);a.plot(q[:,0],q[:,1],color=c,lw=.35,zorder=3.5)
     for e,l,m,o in zip(np.eye(3),'xyz',(4.15,1.26,1.25),((-.02,-.17),(-.05,.15),(.16,.0))):    # cubic axes from the center: dashed, then solid towards the arrow
         q=np.array([e@r,e@u]);b=(.7 if l=='x' else 1)/np.linalg.norm(q);a.plot(*np.c_[(0,0),b*q],color=INK,lw=.7,ls=(0,(3,2)),zorder=5);a.annotate('',m*q,b*q,arrowprops=dict(arrowstyle='-|>,head_width=.12,head_length=.25',color=INK,lw=.8,shrinkA=0,shrinkB=0),zorder=6,annotation_clip=False);a.text(*(m*q+o),f'$k_{l}$',ha='center',va='center',color=INK,fontsize=7.5,zorder=7,clip_on=False)
     a.plot(0,0,'o',ms=2.2,color=INK,zorder=6)
