@@ -1,0 +1,57 @@
+{
+ "description": "Width of the gap in percent of the frequency, by cut-off of the plane waves in units of kn, at Bloch vectors selected in a search of the zone (Table S12 of the Supplemental Material of version 3)",
+ "rows": [
+  {
+   "crystal": "silica_1.444_sc_416",
+   "index": 1.444,
+   "bands_below_gap": 416,
+   "width_percent": {
+    "5": 0.526,
+    "6": 0.524,
+    "7": 0.524,
+    "8": 0.523
+   }
+  },
+  {
+   "crystal": "index_1.3410_sc_416",
+   "index": 1.3409795985569064,
+   "bands_below_gap": 416,
+   "width_percent": {
+    "5": 0.0125,
+    "6": 0.0118,
+    "8": 0.0127,
+    "9": 0.0131
+   }
+  },
+  {
+   "crystal": "index_1.3388_sc_416",
+   "index": 1.3388420184999064,
+   "bands_below_gap": 416,
+   "width_percent": {
+    "5": 0.0059,
+    "8": 0.0055
+   }
+  },
+  {
+   "crystal": "silica_1.444_fcc_832",
+   "index": 1.444,
+   "bands_below_gap": 832,
+   "width_percent": {
+    "5": 0.525,
+    "6": 0.525,
+    "7": 0.524
+   }
+  },
+  {
+   "crystal": "index_1.3230_fcc_832",
+   "index": 1.323,
+   "bands_below_gap": 832,
+   "width_percent": {
+    "4": 0.0121,
+    "5": 0.0074,
+    "6": 0.0065,
+    "7": 0.0064
+   }
+  }
+ ]
+}

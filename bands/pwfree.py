@@ -4,8 +4,16 @@ python pwfree.py FILE LINE CUT K[;K..] [LOWCUT]      K = three primitive coordin
 import sys,time
 from cover2 import *
 import scipy.fft as sf
+def cub(lat):
+    """cubic reciprocal coordinates (2 pi / a) -> primitive ones: k_prim = k_cub @ cub(lat)"""
+    return np.linalg.inv({'sc':np.eye(3),'bcc':1-np.eye(3),'fcc':1-2*np.eye(3)}[lat])
+def full_shell(c,kc):
+    """number of waves next to c.Nw that ends with a complete shell of |kc+G|: this set is invariant under the threefold axis and, with kc = (1/2,1/2,1/2) (sc) or 0 (fcc), under k -> -k"""
+    e=(((torch.as_tensor(kc,device=c.dev)+c.gall)@c.B)**2).sum(-1).round(decimals=9).sort(stable=True)[0].cpu().numpy();j=np.nonzero(np.diff(e)>1e-7)[0]+1;return int(j[abs(j-c.Nw).argmin()])
 def crystal(l,cut,dev,M=0):
-    n=l['n'];gm=float(l.get('gm') or (1.06 if n>60 else 1.25 if n>20 else 1.6));c=Model('bcc',n,l['mode'],cq=cut,gm=gm,pw=(.05,3) if n<60 else (.5,1.6),dev=dev,single=False,M=M);c.fix(np.full(3,.5)@np.linalg.inv(1-np.eye(3)));return c
+    n=l['n'];gm=float(l.get('gm') or (1.06 if n>60 else 1.25 if n>20 else 1.6));c=Model(l['lat'],n,l['mode'],cq=cut,gm=gm,pw=(.05,3) if n<60 else (.5,1.6),dev=dev,single=False,M=M);kc=np.full(3,0. if l['lat']=='fcc' else .5)@cub(l['lat'])
+    if l['lat']!='bcc':c.Nw=full_shell(c,kc);c.pb=min(c.pb,c.Nw)
+    c.fix(kc);return c
 def dense(c,q):
     U=c.basis(q[None])[1][0].to(C128);N=c.Nw;H=torch.zeros(2*N,2*N,dtype=C128,device=c.dev)
     for a in range(3):

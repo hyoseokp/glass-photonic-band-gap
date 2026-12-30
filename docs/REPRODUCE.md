@@ -18,6 +18,7 @@ Run the commands from the root of the repository unless a folder is given. The n
 | Fig. 3 of version 1 | `python figures/fig3.py` | `data/slabs/silica_1.444.json`, `data/figures/beam_silica.npz` |
 | Fig. 4 | `python figures/fig3.py G1` | `data/slabs/silica_1.444_G1.json`, `data/figures/beam_silica_G1.npz` |
 | Fig. 4 of version 1 | `python figures/fig4.py` | `data/figures/bound_curve.txt`, `contrast.json` |
+| Fig. 3 of version 3, crystals with doubled cells | `python figures/fig_doubled.py` | widths in the script and in `data/edges/doubled_cells_plane_waves.json` |
 | Table S4, gaps | `python tables.py gaps` | `data/edges/` |
 | Table S6, levels in the time domain | `python tables.py time` | `data/time_domain/` |
 | Table S7, covering of the zone | `python tables.py covering` | `data/covering/` |
@@ -85,6 +86,15 @@ MC=8 KP=1.45 PART=$i/68 python cover3.py $S/index_1.3835.jsonl 0 8 0.73805665 p$
 ```
 
 `cover3.py` eliminates the outer plane waves on 204 cubes with side (2&pi;/*a*)/8 and tests the reduced matrix on cubes with side (2&pi;/*a*)/32 or smaller. `pwfree.py` gives the levels at single Bloch vectors with up to 285,000 plane waves.
+
+Coverings for the crystals with doubled cells (one part per coarse cube; 88 parts for the simple cubic and 86 for the face-centered cubic lattice; `OFF=1` keeps the large matrices in the memory of the host):
+
+```
+MC=8 KP=1.45 PART=$i/88 python cover3.py $S/index_1.3388_sc_416.jsonl 0 5 0.7582655 p$i.json
+MC=5 MF=10 KP=1.3 OFF=1 PART=$i/86 python cover3.py $S/index_1.3230_fcc_832.jsonl 0 4 0.7648100 p$i.json
+```
+
+The values of E0 and the cut-offs of the other crystals are in `data/covering_high_cutoff/`.
 
 The covering refers to the discretized problem with a fixed set of plane waves and in floating-point arithmetic. It is meant to exclude that a Bloch vector was missed there. It is not a proof for Maxwell's equations in the continuum.
 
