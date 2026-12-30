@@ -13,12 +13,13 @@ Run the commands from the root of the repository unless a folder is given. The n
 | Fig. 3 | `python figures/fig_design.py` | `search_history/`, `data/figures/bands_silica_1.444.npz`, `data/figures/edge_fields_silica_1.444.npz` |
 | Fig. S1 | `python figures/figs1.py` | `data/figures/fourier_components.npz` |
 | Fig. S2 | `python figures/figs2.py` | `data/figures/bands_index_1.52.npz`, `data/figures/cell_index_1.52.png`, `data/slabs/index_1.52.json` |
-| Fig. S3 | `python figures/figs3.py` | `data/figures/bands_index_1.40.npz`, `data/figures/cell_index_1.40.png` |
-| Fig. S4 | `python figures/figs4.py` | `data/figures/bands_index_1.3835.npz`, `data/figures/cell_index_1.3835.png` |
+| Fig. S3 of version 2 | `python figures/figs3.py` | `data/figures/bands_index_1.40.npz`, `data/figures/cell_index_1.40.png` |
+| Fig. S4 of version 2 | `python figures/figs4.py` | `data/figures/bands_index_1.3835.npz`, `data/figures/cell_index_1.3835.png` |
 | Fig. 3 of version 1 | `python figures/fig3.py` | `data/slabs/silica_1.444.json`, `data/figures/beam_silica.npz` |
 | Fig. 4 | `python figures/fig3.py G1` | `data/slabs/silica_1.444_G1.json`, `data/figures/beam_silica_G1.npz` |
 | Fig. 4 of version 1 | `python figures/fig4.py` | `data/figures/bound_curve.txt`, `contrast.json` |
 | Fig. 3 of version 3, crystals with doubled cells | `python figures/fig_doubled.py` | widths in the script and in `data/edges/doubled_cells_plane_waves.json` |
+| Figs. S3 and S4 of version 3, bands and density of states of the crystals of index 1.339 and 1.323 | | `data/figures/bands_doubled_cells.npz`: levels (omega/(c0 kn))^2 next to the gap, half of them below it, along the path (`path_*`) and on the mesh (`mesh_*`), for 416 and 832 bands; Bloch vectors `*_k_*`, position on the path `path_x_*`, weights `mesh_weight_*` |
 | Table S4, gaps | `python tables.py gaps` | `data/edges/` |
 | Table S6, levels in the time domain | `python tables.py time` | `data/time_domain/` |
 | Table S7, covering of the zone | `python tables.py covering` | `data/covering/` |
