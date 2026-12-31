@@ -1,16 +1,16 @@
 # Figures, tables and calculations
 
-Run the commands from the root of the repository unless a folder is given. The numbers of tables and sections are those of the Supplemental Material of version 2 of the article. Results that only version 1 contains are marked. Fig. 2 and the estimate of the gap width, Eq. (2), are those of the revised text after version 2.
+Run the commands from the root of the repository unless a folder is given. The numbers of figures are those of version 3 of the article. The numbers of Tables S1 to S9 are the same in versions 2 and 3. Results that only earlier versions contain are marked. Some scripts contain changes made after version 3: Figs. 1(e) and 3(a) use the crystals `index_1.40_23726_pairs` and `index_1.4142_23726_pairs` and fits that are linear in the index, Fig. 1(e) shows 136 and 208 bands only, and Figs. S3 and S4 have an additional line through the Bloch vectors of the band edges.
 
 ## From the stored records (CPU, seconds)
 
 | result | command | records |
 |---|---|---|
 | Fig. 1 of version 1 | `python figures/fig1.py` | `data/figures/bands_silica_1.444.npz`, `data/figures/cell_silica.png` |
-| Fig. 1 | `python figures/fig1.py G1` | `data/figures/bands_silica_1.444_G1.npz`, `data/figures/cell_silica_G1.png` |
-| Fig. 2 | `python figures/fig2.py` | `data/figures/bragg_directions.npz`, `data/figures/figure2.json` |
+| Fig. 1(a), (b) | `python figures/fig1.py G1` | `data/figures/bands_silica_1.444_G1.npz`, `data/figures/cell_silica_G1.png` |
+| Fig. 1(c) to (e) | `python figures/fig2.py` | `data/figures/bragg_directions.npz`, `data/figures/figure2.json`, widths in the script and in `figures/fit_widths.py` |
 | Eq. (2), estimated widths and closing indices | `python figures/estimate.py` | `crystals/`, `data/figures/figure2.json` |
-| Fig. 3 | `python figures/fig_design.py` | `search_history/`, `data/figures/bands_silica_1.444.npz`, `data/figures/edge_fields_silica_1.444.npz` |
+| Fig. 2 | `python figures/fig_design.py` | `search_history/`, `data/figures/bands_silica_1.444.npz`, `data/figures/edge_fields_silica_1.444.npz` |
 | Fig. S1 | `python figures/figs1.py` | `data/figures/fourier_components.npz` |
 | Fig. S2 | `python figures/figs2.py` | `data/figures/bands_index_1.52.npz`, `data/figures/cell_index_1.52.png`, `data/slabs/index_1.52.json` |
 | Fig. S3 of version 2 | `python figures/figs3.py` | `data/figures/bands_index_1.40.npz`, `data/figures/cell_index_1.40.png` |
@@ -18,8 +18,9 @@ Run the commands from the root of the repository unless a folder is given. The n
 | Fig. 3 of version 1 | `python figures/fig3.py` | `data/slabs/silica_1.444.json`, `data/figures/beam_silica.npz` |
 | Fig. 4 | `python figures/fig3.py G1` | `data/slabs/silica_1.444_G1.json`, `data/figures/beam_silica_G1.npz` |
 | Fig. 4 of version 1 | `python figures/fig4.py` | `data/figures/bound_curve.txt`, `contrast.json` |
-| Fig. 3 of version 3, crystals with doubled cells | `python figures/fig_doubled.py` | widths in the script and in `data/edges/doubled_cells_plane_waves.json` |
-| Figs. S3 and S4 of version 3, bands and density of states of the crystals of index 1.339 and 1.323 | | `data/figures/bands_doubled_cells.npz`: levels (omega/(c0 kn))^2 next to the gap, half of them below it, along the path (`path_*`) and on the mesh (`mesh_*`), for 416 and 832 bands; Bloch vectors `*_k_*`, position on the path `path_x_*`, weights `mesh_weight_*` |
+| Fig. 3, crystals with doubled cells | `python figures/fig_doubled.py`; fits: `python figures/fit_widths.py` | widths in the scripts, from `data/edges/doubled_cells_plane_waves.json` and `reoptimized_208_plane_waves.json` |
+| Figs. S3 and S4, bands and density of states of the crystals of index 1.339 and 1.323 | `python figures/fig_lowest.py 416`, `python figures/fig_lowest.py 832` | `data/figures/bands_doubled_cells.npz`: levels (omega/(c0 kn))^2 next to the gap, half of them below it, along the path (`path_*`) and on the mesh (`mesh_*`), for 416 and 832 bands; Bloch vectors `*_k_*`, position on the path `path_x_*`, weights `mesh_weight_*`; `edge_path_*`: line through the Bloch vectors of the two edges |
+| Gaps of the crystals with doubled cells on grids and with plane waves at high cut-offs, search of the whole zone on the grid | `python tables.py doubled` | `data/edges/doubled_cells_*` |
 | Table S4, gaps | `python tables.py gaps` | `data/edges/` |
 | Table S6, levels in the time domain | `python tables.py time` | `data/time_domain/` |
 | Table S7, covering of the zone | `python tables.py covering` | `data/covering/` |
@@ -34,8 +35,8 @@ The last four rows of Table S3 of version 1 are the records `data/edges/silica_1
 
 These data are made by
 
-- `python figures/bragg_directions.py` (directions of the Bragg planes in Fig. 2(a)),
-- `python figures/edge_fields.py` (fields of the two modes at the edges of the gap in Fig. 3, plane waves on a CPU),
+- `python figures/bragg_directions.py` (directions of the Bragg planes in Fig. 1(c)),
+- `python figures/edge_fields.py` (fields of the two modes at the edges of the gap in Fig. 2, plane waves on a CPU),
 - `python bound/bound_curve.py` and `python bound/exact_structures.py` (the first writes the curve of Fig. 4 of version 1),
 - `python figures/render_cell.py crystals/silica_1.444.json OUT.png 2800` (picture of the cell; the stored one was drawn with one ray per pixel, `SS=1`, before the change of color in `fig1.py`).
 
@@ -97,6 +98,21 @@ MC=5 MF=10 KP=1.3 OFF=1 PART=$i/86 python cover3.py $S/index_1.3230_fcc_832.json
 
 The values of E0 and the cut-offs of the other crystals are in `data/covering_high_cutoff/`.
 
+Levels next to the gap of these crystals on real-space grids (`KS.npy` holds the Bloch vectors in primitive coordinates; the last argument is the cut-off of the first solution). With *M* = 288 the program needs 67 GB of GPU memory and about 20 s per Bloch vector on a GH200 GPU:
+
+```
+export NT=3 KB=4 TOL=3e-5 IT=40 HC=5.5 BI=4 WMAX=42 BS=2
+python gridfree.py $S/index_1.3230_fcc_832.jsonl 0 KS.npy $i/128 g$i.jsonl 192,216,256,288 2.6
+python gridfree.py $S/index_1.3388_sc_416.jsonl 0 KS.npy $i/128 g$i.jsonl 160,192,224,256 2.6
+```
+
+For the mesh of the whole zone only the grids 288 and 256 were used, with the Bloch vectors `k` of `data/edges/doubled_cells_zone_mesh.npz`. The plane waves on this mesh have the cut-offs of the covering, 4 *k*<sub>n</sub> for 832 and 5 *k*<sub>n</sub> for 416 bands (`pwfree.py`; the last argument is again the cut-off of the first solution):
+
+```
+python pwfree.py $S/index_1.3230_fcc_832.jsonl 0 4 " K1;K2" 2.0
+python pwfree.py $S/index_1.3388_sc_416.jsonl 0 5 " K1;K2" 2.5
+```
+
 The covering refers to the discretized problem with a fixed set of plane waves and in floating-point arithmetic. It is meant to exclude that a Bloch vector was missed there. It is not a proof for Maxwell's equations in the continuum.
 
 Tolerances (silica; the crystal, cut-off, output, kind of deviation and amplitudes):
@@ -107,13 +123,13 @@ ME=96 MEM=1.6e10 python toler.py $S/silica_1.444.jsonl 2.3 out/rough.jsonl rough
 ME=96 MEM=1.6e10 python toler.py $S/silica_1.444.jsonl 2.3 out/voxel.jsonl voxel:001:2 1,2,3,4
 ```
 
-Bands and density of states of Figs. 1, S2 and S3:
+Bands and density of states of Figs. 1 and S2, and of Fig. S3 of version 2:
 
 ```bash
 MEM=1.6e10 python figs.py $S/silica_1.444.jsonl fX out/fig.npz 2.3
 ```
 
-The bands of Fig. S4 were calculated with `path.py` along the lines in the zone at a cut-off of 10 *k*<sub>n</sub> and on a mesh for the density of states at 7 *k*<sub>n</sub>, on 64 GPUs. The Bloch vectors are in `data/figures/bands_index_1.3835.npz` (`k_path` and `k_mesh`, in primitive coordinates) and are given to the program as a file `KS.npy`:
+The bands of Fig. S4 of version 2 were calculated with `path.py` along the lines in the zone at a cut-off of 10 *k*<sub>n</sub> and on a mesh for the density of states at 7 *k*<sub>n</sub>, on 64 GPUs. The Bloch vectors are in `data/figures/bands_index_1.3835.npz` (`k_path` and `k_mesh`, in primitive coordinates) and are given to the program as a file `KS.npy`:
 
 ```bash
 python path.py $S/index_1.3835.jsonl 0 10 KS.npy $i/64 out/p$i.npz

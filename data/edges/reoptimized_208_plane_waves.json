@@ -1,0 +1,65 @@
+{
+ "description": "Edges of the gap of two crystals with 208 bands and 23726 coefficients with plane waves (bands/pwfree.py), energies in units of (c0 kn)^2, width in percent of the frequency. Bloch vectors: extrema found in a search of the whole zone at the cut-off 2.6 kn, at the higher cut-offs the outermost 32 of them",
+ "rows": [
+  {
+   "crystal": "index_1.40_23726_pairs",
+   "index": 1.4,
+   "cutoffs": [
+    {
+     "cut": 6.0,
+     "waves": 22464,
+     "bloch_vectors": 117,
+     "lower_edge": 0.729964490533551,
+     "upper_edge": 0.7309560319697429,
+     "width_percent": 0.06787
+    },
+    {
+     "cut": 8.0,
+     "waves": 53248,
+     "bloch_vectors": 32,
+     "lower_edge": 0.729858224516871,
+     "upper_edge": 0.7308202444995051,
+     "width_percent": 0.06586
+    },
+    {
+     "cut": 10.0,
+     "waves": 104000,
+     "bloch_vectors": 32,
+     "lower_edge": 0.7298037969955102,
+     "upper_edge": 0.730786557105366,
+     "width_percent": 0.06729
+    }
+   ]
+  },
+  {
+   "crystal": "index_1.4142_23726_pairs",
+   "index": 1.4142,
+   "cutoffs": [
+    {
+     "cut": 6.0,
+     "waves": 22464,
+     "bloch_vectors": 119,
+     "lower_edge": 0.7240590448072032,
+     "upper_edge": 0.7262131202076731,
+     "width_percent": 0.14853
+    },
+    {
+     "cut": 8.0,
+     "waves": 53248,
+     "bloch_vectors": 32,
+     "lower_edge": 0.7239752601311988,
+     "upper_edge": 0.7260723864473752,
+     "width_percent": 0.14462
+    },
+    {
+     "cut": 10.0,
+     "waves": 104000,
+     "bloch_vectors": 32,
+     "lower_edge": 0.7239142719297936,
+     "upper_edge": 0.7260535322396722,
+     "width_percent": 0.14754
+    }
+   ]
+  }
+ ]
+}

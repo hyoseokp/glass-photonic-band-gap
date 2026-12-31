@@ -7,3 +7,4 @@ __pycache__/
 /*.npz
 /search_history/**/out/
 /tables_extra/separate_check/work/
+/figures/*.json

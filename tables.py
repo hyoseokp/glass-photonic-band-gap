@@ -5,6 +5,7 @@ python tables.py covering    Table S7: covering of the Brillouin zone
 python tables.py time        Table S6: levels from the time domain
 python tables.py slabs       Table S8 (largest transmission) and Fig. 4: transmission of slabs
 python tables.py tolerance   Table S9: deviations at which the gap closes
+python tables.py doubled     crystals with doubled cells: gaps on grids, plane waves at high cut-offs, mesh of the whole zone
 python tables.py             all of them
 """
 import collections
@@ -64,6 +65,34 @@ def gaps():
             edges.append(sign * max(sign * v for v in values))
         e, f = width(*edges)
         print(f"{name:22s} energy % {', '.join(text)}, limit {e:.3f}; edges {edges[0]:.5f} {edges[1]:.5f}; frequency {f:.4f} %")
+
+
+
+def doubled():
+    data = json.load(open(f"{DATA}/edges/doubled_cells_grids.json"))
+    edges = {}
+    for name in ("silica_1.444_sc_416", "index_1.3388_sc_416", "silica_1.444_fcc_832", "index_1.3230_fcc_832"):
+        d = data[name]
+        low, high = np.array(d["lower_level"]), np.array(d["upper_level"])
+        text = [f"M={m}: {width(a.max(), b.min())[1]:.4f}" for m, a, b in zip(d["grids"], low, high)]
+        x = np.array(d["grids"], float) ** -2  # every level is extrapolated in 1/M^2 from all grids
+        a, b = np.polyfit(x, low, 1)[1].max(), np.polyfit(x, high, 1)[1].min()
+        edges[name] = low[-1].max(), high[-1].min()
+        print(f"{name:22s} {len(d['bloch_vectors'])} Bloch vectors, frequency % {', '.join(text)}, limit {width(a, b)[1]:.4f}")
+    data = json.load(open(f"{DATA}/edges/doubled_cells_high_cutoffs.json"))
+    for name in ("index_1.3388_sc_416", "index_1.3230_fcc_832"):
+        text = []
+        for cut in sorted({r["cut"] for r in data[name]}):
+            v = np.array([r["levels"] for r in data[name] if r["cut"] == cut])
+            text.append(f"{cut} kn: {width(v[:, 0].max(), v[:, 1].min())[1]:.4f}")
+        print(f"{name:22s} plane waves, frequency % {', '.join(text)}")
+    z = np.load(f"{DATA}/edges/doubled_cells_zone_mesh.npz")
+    for name, n in (("index_1.3388_sc_416", "416"), ("index_1.3230_fcc_832", "832")):
+        g, shift = z["grid_" + n], z["waves_" + n] - z["grid_" + n]
+        a, b = edges[name]
+        print(f"{name:22s} mesh of the zone: {len(g)} Bloch vectors, levels inside the gap of the grid {((g > a) & (g < b)).sum()}, "
+              f"bands on the wrong side {(g[:, 0] > a).sum() + (g[:, 1] < b).sum()}; plane waves minus grid, "
+              f"lower level {shift[:, 0].min():.2e} to {shift[:, 0].max():.2e}, upper level {shift[:, 1].min():.2e} to {shift[:, 1].max():.2e}")
 
 
 def covering():
@@ -132,7 +161,7 @@ def tolerance():
 
 
 if __name__ == "__main__":
-    todo = dict(gaps=gaps, covering=covering, time=time, slabs=slabs, tolerance=tolerance)
+    todo = dict(gaps=gaps, doubled=doubled, covering=covering, time=time, slabs=slabs, tolerance=tolerance)
     for job in sys.argv[1:] or todo:
         print(f"== {job}")
         todo[job]()
