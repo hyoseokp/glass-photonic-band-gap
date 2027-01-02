@@ -1,5 +1,5 @@
 {
- "description": "Levels next to the gap with plane waves (bands/pwfree.py) at the Bloch vectors that limit the gap, by cut-off (for index 1.3388 refined after the calculation of doubled_cells_plane_waves.json, so that the widths at 5 and 8 kn are slightly smaller here) in units of kn, energies in units of (c0 kn)^2, Bloch vectors in primitive coordinates",
+ "description": "Levels next to the gap with plane waves (bands/pwfree.py) at the Bloch vectors that limit the gap, by cut-off in units of kn, energies in units of (c0 kn)^2, Bloch vectors in primitive coordinates",
  "index_1.3230_fcc_832": [
   {
    "bloch_vector": [

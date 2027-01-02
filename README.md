@@ -62,7 +62,7 @@ These gaps open only on fine grids, first at 176, 192 and 224 points per edge in
 |---|---|---|---|---|---|---|
 | `silica_1.444_sc_416.json` | 1.4440 | 416 | simple cubic | 0.52% | 25,912 | 5,632 |
 | `index_1.3410_sc_416.json` | 1.3410 | 416 | simple cubic | 0.013% | 25,912 | 5,632 |
-| `index_1.3388_sc_416.json` | 1.3388 | 416 | simple cubic | 0.0055% | 25,912 | 1,264 |
+| `index_1.3388_sc_416.json` | 1.3388 | 416 | simple cubic | 0.0054% | 25,912 | 1,264 |
 | `silica_1.444_fcc_832.json` | 1.4440 | 832 | face-centered cubic | 0.52% | 26,565 | 688 |
 | `index_1.3230_fcc_832.json` | 1.3230 | 832 | face-centered cubic | 0.0064% | 26,565 | 2,472 |
 
@@ -167,7 +167,7 @@ If you use the crystals, the code or the data, please cite the article and the a
   author    = {Park, Hyoseok},
   title     = {Complete photonic band gap in silica glass: crystals, code and data},
   publisher = {Zenodo},
-  version   = {1.7.0},
+  version   = {1.7.1},
   year      = {2026},
   doi       = {10.5281/zenodo.25601298}
 }

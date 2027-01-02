@@ -1,5 +1,5 @@
 {
- "description": "Width of the gap in percent of the frequency, by cut-off of the plane waves in units of kn, at Bloch vectors selected in a search of the zone (Table S12 of the Supplemental Material of version 3)",
+ "description": "Width of the gap in percent of the frequency, by cut-off of the plane waves in units of kn, at Bloch vectors selected in a search of the zone (Table S12 of the Supplemental Material); for index 1.3388 at the two Bloch vectors that limit the gap, refined (doubled_cells_high_cutoffs.json)",
  "rows": [
   {
    "crystal": "silica_1.444_sc_416",
@@ -28,8 +28,8 @@
    "index": 1.3388420184999064,
    "bands_below_gap": 416,
    "width_percent": {
-    "5": 0.0059,
-    "8": 0.0055
+    "5": 0.0053,
+    "8": 0.0054
    }
   },
   {
