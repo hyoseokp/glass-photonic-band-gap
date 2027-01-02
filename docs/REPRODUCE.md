@@ -46,6 +46,8 @@ Further tables, run from the root of the package:
 - `python tables_extra/separate_check/table_s4.py` (Table S5),
 - `python tables_extra/bound/table_s9.py` and `python tables_extra/bound/table_s10.py` (Tables S9 and S10 of version 1).
 
+`python tables_extra/geometry/silica.py` gives the geometry of the silica crystals with 208 and 416 bands (Sec. "Tolerances" of the Supplemental Material).
+
 `table_s1.py` takes 1 to 2.5 minutes per column (about 30 s with `--quick`, without the lengths and thin parts), `table_s2.py` about 30 s.
 
 `search_history/` holds the runs that led to the silica crystal, stage by stage, with programs, start files, commands and records.

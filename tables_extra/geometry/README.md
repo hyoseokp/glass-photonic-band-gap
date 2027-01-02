@@ -5,6 +5,7 @@ These programs recompute Tables S1 and S2 of the Supplemental Material. The sili
 ## Files
 
 - `table_s1.py`: computes every row of Table S1 and prints the published value alongside.
+- `silica.py`: passages, thin parts, surface per volume and drift of the surface for the silica crystals with 208 and 416 bands (output in `records/silica.txt`). It also needs scikit-image.
 - `table_s2.py`: computes every column of Table S2 and prints the published value alongside.
 - `make_channels.py`: computes the centers and directions of the channels that open the closed bubbles. It needs PyTorch (CPU).
 - `records/closing_levels.jsonl`: the intermediate records used for n_c in Table S2. It holds the levels on each grid, the Bloch vectors and the stored slopes of 12 crystals, that is, all except bcc N=208. For N=28, 40, 44, 96 and 118 it also contains the levels at the vectors found again at a lower refractive index (`shifted`).

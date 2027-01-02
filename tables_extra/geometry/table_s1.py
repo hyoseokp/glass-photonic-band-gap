@@ -176,7 +176,7 @@ def neck(L, tree, D, raw, v, t, step=0.0005):
     return lo
 
 
-def passage(L, e, tree):
+def passage(L, e, tree, centred=True):
     """diameter of the largest sphere that moves through L > 0 in all three directions, and the value on the grid alone. The
     narrow place that limits the sphere on the grid is calculated on a fine local grid and set to that value, then the next one is
     looked for. If a place treated before limits the sphere, its value is a result; this place is closed and other ways are tried
@@ -218,7 +218,7 @@ def passage(L, e, tree):
                 best = max(best, lo)
                 break
             count += 1
-        for x in [np.roll(v, k) + s for k in range(3) for s in (0, n // 2)]:         # threefold axis and centering
+        for x in [np.roll(v, k) + s for k in range(3) for s in ((0, n // 2) if centred else (0,))]:         # threefold axis and centering
             if u <= best:                                                            # closed
                 z = tuple(((x + ball) % n).T)
                 D[z] = np.where(raw[z] <= u, 0, D[z])

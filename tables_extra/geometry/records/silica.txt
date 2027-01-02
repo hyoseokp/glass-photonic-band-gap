@@ -1,0 +1,6 @@
+silica_1.444: volume fraction 0.3968, mean permittivity 1.4306, surface per volume 14.65/a, drift 0.056 % of a = 2.7 nm at 1.55 um
+  passage solid 0.0668 a, air 0.0959 a; share of the solid thinner than 0.05 a 3.30 %, than 0.03 a 0.23 %
+silica_1.444_G1: volume fraction 0.3872, mean permittivity 1.4201, surface per volume 14.93/a, drift 0.066 % of a = 3.2 nm at 1.55 um
+  passage solid 0.0643 a, air 0.0970 a; share of the solid thinner than 0.05 a 5.61 %, than 0.03 a 0.89 %
+doubled_cells/silica_1.444_sc_416: volume fraction 0.4028, mean permittivity 1.4371, surface per volume 14.83/a, drift 0.093 % of a = 4.4 nm at 1.55 um
+  passage solid 0.0674 a, air 0.0953 a; share of the solid thinner than 0.05 a 5.13 %, than 0.03 a 0.40 %

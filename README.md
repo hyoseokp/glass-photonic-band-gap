@@ -167,7 +167,7 @@ If you use the crystals, the code or the data, please cite the article and the a
   author    = {Park, Hyoseok},
   title     = {Complete photonic band gap in silica glass: crystals, code and data},
   publisher = {Zenodo},
-  version   = {1.7.1},
+  version   = {1.7.2},
   year      = {2026},
   doi       = {10.5281/zenodo.25601298}
 }
